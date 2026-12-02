@@ -248,8 +248,8 @@ require dirname(__DIR__) . '/layouts/header.php';
 
 <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-reader-announcer></div>
 
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+<script src="<?= Url::asset('assets/js/vendor/jszip.min.js') ?>"></script>
+<script src="<?= Url::asset('assets/js/vendor/epub.min.js') ?>"></script>
 <script>
 window.PracticeDayEpubReader = {
     type: 'epub',

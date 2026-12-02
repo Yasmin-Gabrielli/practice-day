@@ -139,6 +139,7 @@ $router->post('/notificacoes/visualizar-todas', static fn () => $notificationCon
 
 $router->get('/configuracoes', static fn () => $settingsController->index());
 $router->post('/configuracoes', static fn () => $settingsController->update());
+$router->post('/configuracoes/senha', static fn () => $settingsController->updatePassword());
 $router->get('/perfil/avatar', static fn () => $settingsController->serveAvatar());
 $router->get('/perfil/wallpaper', static fn () => $settingsController->serveWallpaper());
 

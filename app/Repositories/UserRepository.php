@@ -47,4 +47,19 @@ final class UserRepository extends Repository
         $stmt = $this->db->prepare('UPDATE usuarios SET nome = :nome, email = :email, avatar = :avatar WHERE id = :id');
         $stmt->execute(['id' => $id, 'nome' => $name, 'email' => $email, 'avatar' => $avatar]);
     }
+
+    public function passwordHash(string $id): ?string
+    {
+        $stmt = $this->db->prepare('SELECT senha_hash FROM usuarios WHERE id = :id LIMIT 1');
+        $stmt->execute(['id' => $id]);
+        $hash = $stmt->fetchColumn();
+
+        return is_string($hash) && $hash !== '' ? $hash : null;
+    }
+
+    public function updatePassword(string $id, string $passwordHash): void
+    {
+        $stmt = $this->db->prepare('UPDATE usuarios SET senha_hash = :senha_hash WHERE id = :id');
+        $stmt->execute(['id' => $id, 'senha_hash' => $passwordHash]);
+    }
 }

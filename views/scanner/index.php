@@ -21,7 +21,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                 <div>
                     <p class="eyebrow">Documentos físicos</p>
                     <h1>Câmera</h1>
-                    <p>Fotografe páginas com a câmera traseira, revise as capturas e salve tudo como uma digitalização organizada.</p>
+                    <p>Tire uma foto com a câmera, revise a imagem e salve-a entre seus arquivos.</p>
                 </div>
                 <a class="btn btn-primary d-inline-flex align-items-center gap-2" href="#scan-studio" data-camera-open>
                     <i class="bi bi-camera" aria-hidden="true"></i><span>Abrir câmera</span>
@@ -39,7 +39,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                 <div class="alert alert-danger border-0 shadow-sm" role="alert">
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <i class="bi bi-exclamation-triangle-fill text-danger" aria-hidden="true"></i>
-                        <strong>Não foi possível salvar a digitalização:</strong>
+                        <strong>Não foi possível salvar a imagem:</strong>
                     </div>
                     <ul class="mb-0 ps-3">
                         <?php foreach ($errors as $error): ?>
@@ -54,7 +54,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                     <header class="scan-studio-head">
                         <div>
                             <h2 id="scan-studio-title"><i class="bi bi-camera-video me-1 text-primary" aria-hidden="true"></i>Estúdio de captura</h2>
-                            <p>Enquadre a página inteira e mantenha o documento bem iluminado.</p>
+                            <p>Enquadre o que deseja fotografar e mantenha a imagem bem iluminada.</p>
                         </div>
                         <span class="badge text-bg-light border" data-camera-state>Desligada</span>
                     </header>
@@ -63,7 +63,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                         <video class="scan-video" data-camera-video autoplay playsinline muted hidden aria-label="Prévia da câmera"></video>
                         <div class="scan-stage-placeholder" data-camera-placeholder>
                             <i class="bi bi-camera-video-off" aria-hidden="true"></i>
-                            <p>Abra a câmera para capturar páginas do seu material. Em celulares usamos a câmera traseira por padrão.</p>
+                            <p>Abra a câmera para tirar uma foto. Em celulares usamos a câmera traseira por padrão.</p>
                         </div>
                         <div class="scan-flash" data-scan-flash aria-hidden="true"></div>
                         <span class="scan-status" data-camera-status hidden>Pronta para capturar</span>
@@ -76,14 +76,14 @@ require dirname(__DIR__) . '/layouts/header.php';
                             <i class="bi bi-camera-video" aria-hidden="true"></i> Abrir câmera
                         </button>
                         <button class="scan-shutter" type="button" data-camera-capture disabled>
-                            <i class="bi bi-camera-fill" aria-hidden="true"></i> Capturar página
+                            <i class="bi bi-camera-fill" aria-hidden="true"></i> Tirar foto
                         </button>
                         <button class="btn btn-light border" type="button" data-camera-flip title="Alternar entre câmera frontal e traseira">
                             <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Virar câmera
                         </button>
                         <label class="btn btn-light border mb-0">
-                            <i class="bi bi-images" aria-hidden="true"></i> Selecionar imagens
-                            <input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-camera-files>
+                            <i class="bi bi-image" aria-hidden="true"></i> Selecionar imagem
+                            <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-camera-files>
                         </label>
                         <button class="btn btn-outline-secondary ms-auto" type="button" data-camera-stop disabled>
                             <i class="bi bi-stop-circle" aria-hidden="true"></i> Desligar
@@ -91,7 +91,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                     </div>
 
                     <p class="scan-hint">
-                        Dica: no celular, mantenha o aparelho na vertical para páginas retrato. A captura espera o foco da câmera antes de fotografar.
+                        Dica: a captura espera o foco da câmera antes de fotografar. Você pode tirar outra foto para substituir a imagem escolhida.
                     </p>
                 </section>
 
@@ -101,16 +101,15 @@ require dirname(__DIR__) . '/layouts/header.php';
 
                         <header class="scan-form-head">
                             <div>
-                                <h2 id="scan-form-title">Salvar digitalização</h2>
-                                <p>Dê um nome e escolha a disciplina do material.</p>
+                                <h2 id="scan-form-title">Salvar imagem</h2>
+                                <p>Dê um nome e escolha a disciplina da imagem.</p>
                             </div>
-                            <span class="badge text-bg-primary" data-scan-count>0 páginas</span>
                         </header>
 
                         <div class="scan-form-grid">
                             <label class="scan-field" for="scan-title">
                                 Título
-                                <input id="scan-title" name="titulo" maxlength="255" required placeholder="Ex.: Anotações de cálculo — capítulo 3">
+                                <input id="scan-title" name="titulo" maxlength="255" required placeholder="Ex.: Anotações de cálculo">
                             </label>
 
                             <label class="scan-field" for="scan-discipline">
@@ -128,19 +127,19 @@ require dirname(__DIR__) . '/layouts/header.php';
 
                         <div class="scan-thumbs-wrap">
                             <div class="scan-thumbs-head">
-                                <span>Páginas capturadas</span>
-                                <button class="btn btn-sm btn-link text-decoration-none p-0" type="button" data-scan-clear hidden>Limpar tudo</button>
+                                <span>Imagem capturada</span>
+                                <button class="btn btn-sm btn-link text-decoration-none p-0" type="button" data-scan-clear hidden>Remover imagem</button>
                             </div>
                             <div class="scan-thumbs" data-scan-thumbs></div>
                             <p class="scan-empty" data-scan-empty>
                                 <i class="bi bi-camera me-1" aria-hidden="true"></i>
-                                Nenhuma página ainda. Capture pela câmera ou selecione imagens do computador.
+                                Nenhuma imagem ainda. Tire uma foto pela câmera ou selecione uma imagem do computador.
                             </p>
                         </div>
 
                         <div class="scan-form-actions">
                             <button class="btn btn-primary d-inline-flex align-items-center gap-2" type="submit" data-scan-submit disabled>
-                                <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Salvar digitalização
+                                <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Salvar imagem
                             </button>
                             <button class="btn btn-light border" type="reset" data-scan-reset>Cancelar</button>
                         </div>
@@ -150,30 +149,35 @@ require dirname(__DIR__) . '/layouts/header.php';
 
             <section class="scan-gallery" aria-labelledby="scan-gallery-title">
                 <div class="scan-gallery-head">
-                    <h2 id="scan-gallery-title">Digitalizações salvas</h2>
-                    <span class="text-muted small"><?= count($scans) ?> documento(s)</span>
+                    <h2 id="scan-gallery-title">Imagens salvas</h2>
+                    <span class="text-muted small"><?= count($scans) ?> imagem(ns)</span>
                 </div>
 
                 <?php if ($scans === []): ?>
                     <div class="empty-module-state">
                         <span><i class="bi bi-camera text-primary" aria-hidden="true"></i></span>
-                        <h2>Nenhuma digitalização</h2>
-                        <p>Abra a câmera acima para capturar seu primeiro documento.</p>
+                        <h2>Nenhuma imagem salva</h2>
+                        <p>Abra a câmera acima para tirar sua primeira foto.</p>
                     </div>
                 <?php else: ?>
                     <div class="scan-gallery-grid">
                         <?php foreach ($scans as $scan): ?>
                             <?php
-                            $pages = is_array($scan['paginas'] ?? null) ? $scan['paginas'] : [];
-                            $firstPage = $pages[0] ?? null;
-                            $totalPages = max((int) ($scan['total_paginas'] ?? 0), count($pages));
+                            $images = is_array($scan['paginas'] ?? null) ? $scan['paginas'] : [];
+                            $image = $images[0] ?? null;
                             ?>
                             <article class="scan-card">
                                 <div class="scan-card-cover">
-                                    <?php if ($firstPage !== null): ?>
-                                        <img src="<?= htmlspecialchars($pageImageUrl((string) $firstPage['id']), ENT_QUOTES, 'UTF-8') ?>"
-                                             alt="Primeira página de <?= htmlspecialchars((string) $scan['titulo'], ENT_QUOTES, 'UTF-8') ?>"
-                                             loading="lazy" decoding="async">
+                                    <?php if ($image !== null): ?>
+                                        <button class="scan-page-thumb" type="button"
+                                                data-scan-page-preview
+                                                data-page-url="<?= htmlspecialchars($pageImageUrl((string) $image['id']), ENT_QUOTES, 'UTF-8') ?>"
+                                                data-page-label="<?= htmlspecialchars((string) $scan['titulo'], ENT_QUOTES, 'UTF-8') ?>"
+                                                title="Ampliar imagem">
+                                            <img src="<?= htmlspecialchars($pageImageUrl((string) $image['id']), ENT_QUOTES, 'UTF-8') ?>"
+                                                 alt="<?= htmlspecialchars((string) $scan['titulo'], ENT_QUOTES, 'UTF-8') ?>"
+                                                 loading="lazy" decoding="async">
+                                        </button>
                                     <?php else: ?>
                                         <div class="scan-stage-placeholder">
                                             <i class="bi bi-file-earmark-image" aria-hidden="true"></i>
@@ -188,31 +192,14 @@ require dirname(__DIR__) . '/layouts/header.php';
                                     </h3>
                                     <div class="scan-card-meta">
                                         <span><i class="bi bi-mortarboard me-1 text-primary" aria-hidden="true"></i><?= htmlspecialchars((string) ($scan['disciplina_nome'] ?? 'Sem disciplina'), ENT_QUOTES, 'UTF-8') ?></span>
-                                        <span><i class="bi bi-files me-1" aria-hidden="true"></i><?= $totalPages ?> página(s)</span>
                                         <span><i class="bi bi-clock-history me-1" aria-hidden="true"></i><?= date('d/m/Y H:i', strtotime((string) $scan['criado_em'])) ?></span>
                                     </div>
                                 </div>
 
-                                <?php if ($pages !== []): ?>
-                                    <div class="scan-card-pages" aria-label="Páginas de <?= htmlspecialchars((string) $scan['titulo'], ENT_QUOTES, 'UTF-8') ?>">
-                                        <?php foreach ($pages as $page): ?>
-                                            <button class="scan-page-thumb" type="button"
-                                                    data-scan-page-preview
-                                                    data-page-url="<?= htmlspecialchars($pageImageUrl((string) $page['id']), ENT_QUOTES, 'UTF-8') ?>"
-                                                    data-page-label="<?= htmlspecialchars((string) $scan['titulo'] . ' — página ' . (int) $page['numero_pagina'], ENT_QUOTES, 'UTF-8') ?>"
-                                                    title="Ampliar página <?= (int) $page['numero_pagina'] ?>">
-                                                <img src="<?= htmlspecialchars($pageImageUrl((string) $page['id']), ENT_QUOTES, 'UTF-8') ?>"
-                                                     alt="Página <?= (int) $page['numero_pagina'] ?>"
-                                                     loading="lazy" decoding="async">
-                                            </button>
-                                        <?php endforeach; ?>
-                                    </div>
-                                <?php endif; ?>
-
                                 <footer class="scan-card-footer">
-                                    <span class="small text-muted"><?= $totalPages ?> página(s)</span>
+                                    <span class="small text-muted">Imagem salva</span>
                                     <form method="post" action="<?= Url::to('/scanner/' . rawurlencode((string) $scan['id']) . '/excluir') ?>" class="m-0"
-                                          onsubmit="return confirm('Excluir esta digitalização? As imagens e o texto reconhecido serão removidos.');">
+                                          onsubmit="return confirm('Excluir esta imagem? Ela será removida dos seus arquivos.');">
                                         <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars((string) $csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                                         <button class="btn btn-sm btn-outline-danger" type="submit">
                                             <i class="bi bi-trash" aria-hidden="true"></i> Excluir
@@ -232,7 +219,7 @@ require dirname(__DIR__) . '/layouts/header.php';
 
 <dialog class="scan-page-dialog" data-scan-page-dialog aria-labelledby="scan-page-dialog-title">
     <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
-        <h2 class="h6 mb-0" id="scan-page-dialog-title" data-scan-page-dialog-title>Página digitalizada</h2>
+        <h2 class="h6 mb-0" id="scan-page-dialog-title" data-scan-page-dialog-title>Imagem capturada</h2>
         <button class="btn btn-sm btn-light border" type="button" data-scan-page-dialog-close aria-label="Fechar prévia">
             <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>

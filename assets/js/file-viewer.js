@@ -639,7 +639,7 @@
     scheduleProgress();
   };
 
-  const initPdf = () => {
+  const initPdf = async () => {
     const pdfjsLib = window.pdfjsLib;
     if (!pdfjsLib) {
       if (pdfLoading) pdfLoading.classList.add('d-none');
@@ -647,43 +647,68 @@
       return;
     }
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = cfg.workerUrl || '';
     updateFlowUi();
 
-    pdfjsLib.getDocument({ url: cfg.serveUrl, withCredentials: true }).promise
-      .then(async (document) => {
-        pdf.doc = document;
-        pdf.ready = true;
-        const start = Math.max(1, Math.min(document.numPages, Number(state.page) || 1));
-        state.page = start;
+    // Alguns ambientes bloqueiam o Web Worker do PDF.js (ou o worker demora a
+    // responder). Nesses casos a abertura normal fica pendente para sempre.
+    // Depois de um limite, buscamos os bytes e renderizamos na própria página.
+    const withTimeout = (promise, ms) => new Promise((resolve, reject) => {
+      const timer = window.setTimeout(() => reject(new Error('Tempo limite ao carregar o PDF.')), ms);
+      Promise.resolve(promise).then(
+        (value) => { window.clearTimeout(timer); resolve(value); },
+        (error) => { window.clearTimeout(timer); reject(error); }
+      );
+    });
 
-        if (pageInput) pageInput.max = String(document.numPages);
-        state.total = document.numPages;
-        state.percent = (start / document.numPages) * 100;
-        updatePdfUi(false);
+    const loadDocument = async () => {
+      try {
+        return await withTimeout(
+          pdfjsLib.getDocument({ url: cfg.serveUrl, withCredentials: true }).promise,
+          12000
+        );
+      } catch (error) {
+        console.info('[PracticeDay] Tentando abrir o PDF sem worker.', error);
+        const response = await fetch(cfg.serveUrl, { credentials: 'same-origin' });
+        if (!response.ok) throw error;
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        return await pdfjsLib.getDocument({ data: bytes, disableWorker: true }).promise;
+      }
+    };
 
-        document.querySelectorAll('[data-reader-prev]').forEach((button) => { button.disabled = false; });
-        document.querySelectorAll('[data-reader-next]').forEach((button) => { button.disabled = false; });
+    try {
+      const pdfDocument = await loadDocument();
+      pdf.doc = pdfDocument;
+      pdf.ready = true;
+      const start = Math.max(1, Math.min(pdfDocument.numPages, Number(state.page) || 1));
+      state.page = start;
 
-        if (pdf.flow === 'scroll') {
-          rebuildScroll();
-          const startPage = pdfPages ? pdfPages.querySelector('[data-page="' + start + '"]') : null;
-          if (startPage) await renderScrollPage(startPage);
-        } else {
-          await renderPaged();
-        }
-        restorePdfScroll();
-        window.requestAnimationFrame(() => { restoringPosition = false; });
+      if (pageInput) pageInput.max = String(pdfDocument.numPages);
+      state.total = pdfDocument.numPages;
+      state.percent = (start / pdfDocument.numPages) * 100;
+      updatePdfUi(false);
 
-        if (pdfLoading) pdfLoading.classList.add('d-none');
-        if (pdfError) pdfError.classList.add('d-none');
-        if (pdfLoadingText) pdfLoadingText.textContent = 'PDF pronto.';
-      })
-      .catch((error) => {
-        console.error('[PracticeDay] Falha ao abrir PDF.', error);
-        if (pdfLoading) pdfLoading.classList.add('d-none');
-        showPdfError('Erro ao carregar o PDF. Use o botão de download para abrir o arquivo localmente.');
-      });
+      document.querySelectorAll('[data-reader-prev]').forEach((button) => { button.disabled = false; });
+      document.querySelectorAll('[data-reader-next]').forEach((button) => { button.disabled = false; });
+
+      if (pdf.flow === 'scroll') {
+        rebuildScroll();
+        const startPage = pdfPages ? pdfPages.querySelector('[data-page="' + start + '"]') : null;
+        if (startPage) await renderScrollPage(startPage);
+      } else {
+        await renderPaged();
+      }
+      restorePdfScroll();
+      window.requestAnimationFrame(() => { restoringPosition = false; });
+
+      if (pdfLoading) pdfLoading.classList.add('d-none');
+      if (pdfError) pdfError.classList.add('d-none');
+      if (pdfLoadingText) pdfLoadingText.textContent = 'PDF pronto.';
+    } catch (error) {
+      console.error('[PracticeDay] Falha ao abrir PDF.', error);
+      if (pdfLoading) pdfLoading.classList.add('d-none');
+      showPdfError('Erro ao carregar o PDF. Use o botão de download para abrir o arquivo localmente.');
+    }
   };
 
   document.querySelector('[data-pdf-zoom-in]')?.addEventListener('click', () => setZoom(0.2));

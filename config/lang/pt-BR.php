@@ -142,6 +142,18 @@ return [
     'settings.dashboard_prefs' => 'Preferências do dashboard',
     'settings.no_widgets' => 'Nenhum widget cadastrado ainda.',
     'settings.save' => 'Salvar alterações',
+    'settings.password_label' => 'Segurança',
+    'settings.password_title' => 'Alterar senha',
+    'settings.password_hint' => 'Use uma senha com pelo menos 8 caracteres, incluindo letras e números.',
+    'settings.password_current' => 'Senha atual',
+    'settings.password_new' => 'Nova senha',
+    'settings.password_confirm' => 'Confirmar nova senha',
+    'settings.password_button' => 'Alterar senha',
+    'settings.password.saved_flash' => 'Senha alterada com sucesso.',
+    'settings.password.error.current' => 'A senha atual está incorreta.',
+    'settings.password.error.invalid' => 'A nova senha deve ter ao menos 8 caracteres, uma letra e um número.',
+    'settings.password.error.confirmation' => 'A confirmação da nova senha não confere.',
+    'settings.password.error.same' => 'A nova senha deve ser diferente da senha atual.',
 
     // Erros de configurações
     'settings.error.user_not_found' => 'Usuário não encontrado.',

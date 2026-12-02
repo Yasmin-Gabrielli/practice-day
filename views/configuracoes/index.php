@@ -198,6 +198,54 @@ require dirname(__DIR__) . '/layouts/header.php';
                     </button>
                 </div>
             </form>
+
+            <form action="<?= Url::to('/configuracoes/senha') ?>" method="POST" class="settings-form mt-4 mb-5">
+                <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars((string) ($csrfToken ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+
+                <section class="settings-section card border-0 shadow-sm">
+                    <div class="card-body p-4 p-md-5">
+                        <p class="settings-section-label"><?= htmlspecialchars(Lang::get('settings.password_label'), ENT_QUOTES, 'UTF-8') ?></p>
+                        <h2 class="h4 mb-2"><?= htmlspecialchars(Lang::get('settings.password_title'), ENT_QUOTES, 'UTF-8') ?></h2>
+                        <p class="text-muted small"><?= htmlspecialchars(Lang::get('settings.password_hint'), ENT_QUOTES, 'UTF-8') ?></p>
+
+                        <div class="row g-3 mt-1">
+                            <div class="col-md-4">
+                                <label for="senha_atual" class="form-label"><?= htmlspecialchars(Lang::get('settings.password_current'), ENT_QUOTES, 'UTF-8') ?></label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="senha_atual" name="senha_atual" autocomplete="current-password" required>
+                                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#senha_atual" data-show-label="<?= htmlspecialchars(Lang::get('auth.show_password'), ENT_QUOTES, 'UTF-8') ?>" data-hide-label="<?= htmlspecialchars(Lang::get('auth.hide_password'), ENT_QUOTES, 'UTF-8') ?>" aria-label="<?= htmlspecialchars(Lang::get('auth.show_password'), ENT_QUOTES, 'UTF-8') ?>" aria-pressed="false">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="nova_senha" class="form-label"><?= htmlspecialchars(Lang::get('settings.password_new'), ENT_QUOTES, 'UTF-8') ?></label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="nova_senha" name="nova_senha" autocomplete="new-password" minlength="8" required>
+                                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#nova_senha" data-show-label="<?= htmlspecialchars(Lang::get('auth.show_password'), ENT_QUOTES, 'UTF-8') ?>" data-hide-label="<?= htmlspecialchars(Lang::get('auth.hide_password'), ENT_QUOTES, 'UTF-8') ?>" aria-label="<?= htmlspecialchars(Lang::get('auth.show_password'), ENT_QUOTES, 'UTF-8') ?>" aria-pressed="false">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="confirmacao_senha" class="form-label"><?= htmlspecialchars(Lang::get('settings.password_confirm'), ENT_QUOTES, 'UTF-8') ?></label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirmacao_senha" name="confirmacao_senha" autocomplete="new-password" minlength="8" required>
+                                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="#confirmacao_senha" data-show-label="<?= htmlspecialchars(Lang::get('auth.show_password'), ENT_QUOTES, 'UTF-8') ?>" data-hide-label="<?= htmlspecialchars(Lang::get('auth.hide_password'), ENT_QUOTES, 'UTF-8') ?>" aria-label="<?= htmlspecialchars(Lang::get('auth.show_password'), ENT_QUOTES, 'UTF-8') ?>" aria-pressed="false">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit" class="btn btn-primary px-4 py-2">
+                                <i class="bi bi-key"></i> <?= htmlspecialchars(Lang::get('settings.password_button'), ENT_QUOTES, 'UTF-8') ?>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </form>
         </main>
     </div>
 </div>

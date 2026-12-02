@@ -336,7 +336,7 @@ require dirname(__DIR__) . '/layouts/header.php';
 <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-reader-announcer></div>
 
 <?php if ($viewerType === 'pdf'): ?>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="<?= Url::asset('assets/js/vendor/pdf.min.js') ?>"></script>
 <?php endif; ?>
 <script>
 window.PracticeDayFileViewer = {
@@ -344,6 +344,7 @@ window.PracticeDayFileViewer = {
     title: <?= json_encode($fileName, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>,
     ext: <?= json_encode($extLabel, JSON_UNESCAPED_UNICODE) ?>,
     serveUrl: <?= json_encode($serveUrl, JSON_UNESCAPED_UNICODE) ?>,
+    workerUrl: <?= json_encode(Url::asset('assets/js/vendor/pdf.worker.min.js'), JSON_UNESCAPED_UNICODE) ?>,
     downloadUrl: <?= json_encode($downloadUrl, JSON_UNESCAPED_UNICODE) ?>,
     coverUrl: <?= json_encode($coverUrl ?? '', JSON_UNESCAPED_UNICODE) ?>,
     csrfToken: <?= json_encode($csrfToken, JSON_UNESCAPED_UNICODE) ?>,

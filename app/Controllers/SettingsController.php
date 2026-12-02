@@ -88,6 +88,28 @@ final class SettingsController extends Controller
         $this->redirect('/configuracoes');
     }
 
+    public function updatePassword(): never
+    {
+        $this->auth();
+
+        try {
+            if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+                Flash::set('configuracoes', ['errors' => ['geral' => Lang::get('settings.post_max_error')]]);
+                $this->redirect('/configuracoes');
+            }
+
+            Csrf::validate($_POST);
+            (new SettingsService($this->config))->changePassword($this->u(), $_POST);
+            Flash::set('configuracoes', ['success' => Lang::get('settings.password.saved_flash')]);
+        } catch (ValidationException $exception) {
+            Flash::set('configuracoes', ['errors' => $exception->errors()]);
+        } catch (\Throwable $exception) {
+            Flash::set('configuracoes', ['errors' => ['geral' => $exception->getMessage()]]);
+        }
+
+        $this->redirect('/configuracoes');
+    }
+
     public function serveAvatar(): never
     {
         $this->serveUserImage('avatar');

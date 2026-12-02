@@ -152,6 +152,39 @@ final class SettingsService extends Service
         ];
     }
 
+    /** @param array<string, mixed> $input */
+    public function changePassword(string $userId, array $input): void
+    {
+        if ($this->users->findById($userId) === null) {
+            throw new ValidationException(['geral' => Lang::get('settings.error.user_not_found')]);
+        }
+
+        $current = (string) ($input['senha_atual'] ?? '');
+        $new = (string) ($input['nova_senha'] ?? '');
+        $confirmation = (string) ($input['confirmacao_senha'] ?? '');
+        $hash = $this->users->passwordHash($userId);
+
+        $errors = [];
+        if ($current === '' || $hash === null || !password_verify($current, $hash)) {
+            $errors['senha_atual'] = Lang::get('settings.password.error.current');
+        }
+        if (strlen($new) < 8 || !preg_match('/[A-Za-z]/', $new) || !preg_match('/\d/', $new)) {
+            $errors['nova_senha'] = Lang::get('settings.password.error.invalid');
+        }
+        if ($new !== '' && !hash_equals($new, $confirmation)) {
+            $errors['confirmacao_senha'] = Lang::get('settings.password.error.confirmation');
+        }
+        if ($new !== '' && $hash !== null && password_verify($new, $hash)) {
+            $errors['nova_senha'] = Lang::get('settings.password.error.same');
+        }
+
+        if ($errors !== []) {
+            throw new ValidationException($errors);
+        }
+
+        $this->users->updatePassword($userId, password_hash($new, PASSWORD_DEFAULT));
+    }
+
     /**
      * Aplica o upload de uma imagem de perfil (avatar/wallpaper).
      *

@@ -142,6 +142,18 @@ return [
     'settings.dashboard_prefs' => 'Dashboard preferences',
     'settings.no_widgets' => 'No widgets registered yet.',
     'settings.save' => 'Save changes',
+    'settings.password_label' => 'Security',
+    'settings.password_title' => 'Change password',
+    'settings.password_hint' => 'Use a password with at least 8 characters, including letters and numbers.',
+    'settings.password_current' => 'Current password',
+    'settings.password_new' => 'New password',
+    'settings.password_confirm' => 'Confirm new password',
+    'settings.password_button' => 'Change password',
+    'settings.password.saved_flash' => 'Password changed successfully.',
+    'settings.password.error.current' => 'The current password is incorrect.',
+    'settings.password.error.invalid' => 'The new password must have at least 8 characters, one letter and one number.',
+    'settings.password.error.confirmation' => 'The new password confirmation does not match.',
+    'settings.password.error.same' => 'The new password must be different from the current one.',
 
     // Settings errors
     'settings.error.user_not_found' => 'User not found.',

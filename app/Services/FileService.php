@@ -44,13 +44,22 @@ final class FileService extends Service
         $isFavorites = ($filter === 'favoritos');
         $isImages = ($filter === 'imagens');
 
+        // Na raiz sem filtros, apenas os arquivos soltos (fora de pastas) podem
+        // aparecer. Arquivos dentro de pastas nao entram na contagem do botao
+        // "Ver todos os arquivos" e so sao vistos ao abrir a propria pasta.
+        $plainRoot = $folderId === null
+            && $filter === 'todos'
+            && ($search === null || trim($search) === '')
+            && ($disciplineId === null || $disciplineId === '');
+        $filesFolderId = $plainRoot ? 'root' : $folderId;
+
         if ($isTrash) {
             $files = $this->repo->trashFiles($userId, $search);
             $folders = [];
         } else {
             $files = $this->repo->files(
                 $userId,
-                $isFavorites ? null : $folderId,
+                $isFavorites ? null : $filesFolderId,
                 $isFavorites,
                 $disciplineId,
                 $search,

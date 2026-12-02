@@ -1,16 +1,15 @@
 /**
- * Captura de páginas pela câmera.
+ * Captura de imagem pela câmera.
  *
  * - Usa a câmera traseira por padrão (celulares) com resolução alta.
- * - A prévia e a foto mantêm a orientação real do documento (sem espelhamento),
- *   para que textos e páginas não saiam invertidos.
+ * - A prévia e a foto mantêm a orientação real do documento (sem espelhamento).
  * - Espera o quadro estabilizar antes de fotografar, reduzindo fotos tremidas.
- * - Permite revisar, reordenar e remover páginas antes de enviar.
+ * - Permite revisar e remover a imagem antes de enviar.
  */
 (function () {
   'use strict';
 
-  const MAX_PAGES = 20;
+  const MAX_PAGES = 1;
   const MAX_BYTES = 10 * 1024 * 1024;
   const MAX_EDGE = 3000;
   const megabytes = (value) => value * 1024 * 1024;
@@ -73,7 +72,7 @@
 
     const updateCount = () => {
       const total = pages.length;
-      if (countBadge) countBadge.textContent = total + (total === 1 ? ' página' : ' páginas');
+      if (countBadge) countBadge.textContent = total + (total === 1 ? ' imagem' : ' imagens');
       if (empty) empty.hidden = total > 0;
       if (clearBtn) clearBtn.hidden = total === 0;
       if (submitBtn) submitBtn.disabled = total === 0;
@@ -92,48 +91,30 @@
       return button;
     };
 
-    const movePage = (from, to) => {
-      if (to < 0 || to >= pages.length || from === to) return;
-      const [page] = pages.splice(from, 1);
-      pages.splice(to, 0, page);
-      renderPages();
-    };
-
-    const removePage = (index) => {
-      const [page] = pages.splice(index, 1);
-      if (page) URL.revokeObjectURL(page.url);
+    const removeImage = () => {
+      const previous = pages.pop();
+      if (previous) URL.revokeObjectURL(previous.url);
       renderPages();
     };
 
     const renderPages = () => {
       thumbs.textContent = '';
 
-      pages.forEach((page, index) => {
+      pages.forEach((page) => {
         const item = document.createElement('div');
         item.className = 'scan-thumb';
 
         const img = document.createElement('img');
         img.src = page.url;
-        img.alt = 'Página ' + (index + 1) + ' capturada';
+        img.alt = 'Imagem capturada';
         img.loading = 'lazy';
-
-        const badge = document.createElement('span');
-        badge.className = 'scan-thumb-index';
-        badge.textContent = String(index + 1);
 
         const actions = document.createElement('div');
         actions.className = 'scan-thumb-actions';
 
-        const up = iconButton('bi-arrow-left', 'Mover página para a esquerda');
-        up.addEventListener('click', () => movePage(index, index - 1));
-
-        const down = iconButton('bi-arrow-right', 'Mover página para a direita');
-        down.addEventListener('click', () => movePage(index, index + 1));
-
-        const remove = iconButton('bi-trash', 'Remover página ' + (index + 1), 'is-danger');
-        remove.addEventListener('click', () => removePage(index));
-
-        actions.append(up, down, remove);
+        const remove = iconButton('bi-trash', 'Remover imagem', 'is-danger');
+        remove.addEventListener('click', removeImage);
+        actions.append(remove);
 
         const input = document.createElement('input');
         input.type = 'file';
@@ -143,7 +124,7 @@
         transfer.items.add(page.file);
         input.files = transfer.files;
 
-        item.append(img, badge, actions, input);
+        item.append(img, actions, input);
         thumbs.appendChild(item);
       });
 
@@ -171,19 +152,23 @@
         accepted.push(file);
       }
 
-      const space = MAX_PAGES - pages.length;
-      const usable = accepted.slice(0, Math.max(0, space));
+      // Uma única imagem por vez: uma nova captura válida substitui a anterior.
+      const usable = accepted.slice(0, MAX_PAGES);
+      if (usable.length > 0) {
+        const previous = pages.pop();
+        if (previous) URL.revokeObjectURL(previous.url);
 
-      usable.forEach((file) => {
-        pages.push({ id: nextId++, file, url: URL.createObjectURL(file) });
-      });
+        usable.forEach((file) => {
+          pages.push({ id: nextId++, file, url: URL.createObjectURL(file) });
+        });
+      }
 
       renderPages();
 
       const messages = [];
       if (rejectedType > 0) messages.push(rejectedType + ' arquivo(s) não são imagens JPEG, PNG ou WEBP.');
-      if (rejectedSize > 0) messages.push(rejectedSize + ' arquivo(s) passam do limite de 10 MB por página.');
-      if (accepted.length > usable.length) messages.push('Você pode salvar no máximo ' + MAX_PAGES + ' páginas por digitalização.');
+      if (rejectedSize > 0) messages.push(rejectedSize + ' arquivo(s) passam do limite de 10 MB por imagem.');
+      if (accepted.length > MAX_PAGES) messages.push('Você pode salvar apenas uma imagem.');
       if (messages.length > 0) showError(messages.join(' '));
     };
 
@@ -263,10 +248,10 @@
     const describeCameraError = (error) => {
       const name = error && error.name ? error.name : '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-        return 'Permissão da câmera negada. Libere o acesso nas configurações do navegador ou selecione imagens da galeria.';
+        return 'Permissão da câmera negada. Libere o acesso nas configurações do navegador ou selecione uma imagem da galeria.';
       }
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-        return 'Nenhuma câmera foi encontrada neste dispositivo. Use a opção "Selecionar imagens".';
+        return 'Nenhuma câmera foi encontrada neste dispositivo. Use a opção "Selecionar imagem".';
       }
       if (name === 'NotReadableError' || name === 'TrackStartError') {
         return 'A câmera está em uso por outro aplicativo. Feche-o e tente novamente.';
@@ -283,7 +268,7 @@
         return;
       }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showError('Este navegador não permite acesso direto à câmera. Use "Selecionar imagens".');
+        showError('Este navegador não permite acesso direto à câmera. Use "Selecionar imagem".');
         return;
       }
 
@@ -385,7 +370,7 @@
       canvas.toBlob((blob) => resolve(blob), 'image/jpeg', quality);
     });
 
-    const capturePage = async () => {
+    const captureImage = async () => {
       if (!stream || !video.videoWidth || !video.videoHeight) {
         showError('A câmera ainda não está pronta. Aguarde a prévia aparecer.');
         return;
@@ -420,10 +405,10 @@
           return;
         }
 
-        const file = new File([blob], 'pagina-' + Date.now() + '.jpg', { type: 'image/jpeg' });
+        const file = new File([blob], 'foto-' + Date.now() + '.jpg', { type: 'image/jpeg' });
         addPages([file]);
       } catch (error) {
-        showError('Falha ao capturar a página. Tente novamente.');
+        showError('Falha ao capturar a imagem. Tente novamente.');
       } finally {
         if (captureBtn) captureBtn.disabled = !stream;
       }
@@ -435,7 +420,7 @@
       hideError();
     });
     if (flipBtn) flipBtn.addEventListener('click', flipCamera);
-    if (captureBtn) captureBtn.addEventListener('click', capturePage);
+    if (captureBtn) captureBtn.addEventListener('click', captureImage);
 
     if (filesInput) {
       filesInput.addEventListener('change', () => {
@@ -461,7 +446,7 @@
     form.addEventListener('submit', (event) => {
       if (pages.length === 0) {
         event.preventDefault();
-        showError('Capture ou selecione ao menos uma imagem antes de salvar.');
+        showError('Tire uma foto ou selecione uma imagem antes de salvar.');
         return;
       }
 
@@ -486,7 +471,7 @@
 
     window.addEventListener('pagehide', stopTracks);
 
-    // Prévia das páginas já salvas na galeria.
+    // Prévia das imagens já salvas na galeria.
     const dialog = document.querySelector('[data-scan-page-dialog]');
     const dialogImage = document.querySelector('[data-scan-page-dialog-image]');
     const dialogTitle = document.querySelector('[data-scan-page-dialog-title]');
@@ -499,8 +484,8 @@
 
         if (dialog && dialogImage && typeof dialog.showModal === 'function') {
           dialogImage.src = url;
-          dialogImage.alt = button.getAttribute('data-page-label') || 'Página digitalizada';
-          if (dialogTitle) dialogTitle.textContent = button.getAttribute('data-page-label') || 'Página digitalizada';
+          dialogImage.alt = button.getAttribute('data-page-label') || 'Imagem capturada';
+          if (dialogTitle) dialogTitle.textContent = button.getAttribute('data-page-label') || 'Imagem capturada';
           dialog.showModal();
           return;
         }
@@ -519,7 +504,7 @@
       dialogClose.addEventListener('click', () => dialog.close());
     }
 
-    // Estado inicial: câmera desligada e sem páginas.
+    // Estado inicial: câmera desligada e sem imagem capturada.
     if (placeholder) placeholder.hidden = false;
     stopCamera();
     renderPages();

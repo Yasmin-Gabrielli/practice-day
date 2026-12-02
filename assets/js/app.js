@@ -97,6 +97,19 @@ if (searchInput) {
             }
         }
     });
+
+    // A busca instantânea filtra o que já está na página. Ao pressionar Enter,
+    // consulta o servidor para encontrar também arquivos dentro das pastas.
+    searchInput.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        const params = new URLSearchParams(window.location.search);
+        const term = searchInput.value.trim();
+        if (term === '') params.delete('busca');
+        else params.set('busca', term);
+        const query = params.toString();
+        window.location.assign(window.location.pathname + (query ? '?' + query : ''));
+    });
 }
 
 // Manipulação dinâmica de modais para ações de arquivos e pastas

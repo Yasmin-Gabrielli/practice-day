@@ -21,7 +21,9 @@
     return;
   }
 
-  const prefsKey = 'practiceDay.reader.prefs.v1';
+  // Preferências próprias do EPUB: o tema escolhido no PDF não deve deixar a
+  // página do livro escura. Por padrão o livro sempre abre com fundo branco.
+  const prefsKey = 'practiceDay.epub.reader.prefs.v1';
   const defaults = { theme: 'light', fontSize: 100, lineHeight: 1.7, width: 72, flow: 'paged' };
 
   const readPrefs = () => {
@@ -128,9 +130,41 @@
     applyBookTheme();
   };
 
-  const applyBookTheme = () => {
-    if (!state.rendition) return;
+  const bookThemeCss = () => {
     const tokens = themeTokens[prefs.theme] || themeTokens.light;
+    return [
+      'html, body { background: ' + tokens.background + ' !important; }',
+      'body { color: ' + tokens.color + ' !important; line-height: ' + prefs.lineHeight + ' !important; padding: 1.1rem 1.4rem 3rem !important; }',
+      'a { color: ' + tokens.link + ' !important; }',
+      'p, li, span, div { color: ' + tokens.color + ' !important; }',
+      '::selection { background: ' + tokens.selection + ' !important; }',
+    ].join('\n');
+  };
+
+  // O epub.js cria um iframe por capítulo. O CSS de tema precisa ser aplicado
+  // dentro desse documento; registrar override antes do display() não funciona.
+  const applyThemeToContents = (contents) => {
+    const doc = contents && contents.document;
+    if (!doc) return;
+    let style = doc.getElementById('pd-book-theme');
+    if (!style) {
+      style = doc.createElement('style');
+      style.id = 'pd-book-theme';
+      (doc.head || doc.documentElement).appendChild(style);
+    }
+    style.textContent = bookThemeCss();
+  };
+
+  const applyThemeToActiveViews = () => {
+    host.querySelectorAll('iframe').forEach((frame) => {
+      try { applyThemeToContents({ document: frame.contentDocument }); } catch (_) { /* iframe ainda carregando */ }
+    });
+  };
+
+  const applyBookTheme = () => {
+    const tokens = themeTokens[prefs.theme] || themeTokens.light;
+    host.style.backgroundColor = tokens.background;
+    if (!state.rendition) return;
     try {
       state.rendition.themes.override('body', {
         'background': tokens.background + ' !important',
@@ -145,6 +179,7 @@
     } catch (error) {
       console.info('[PracticeDay] Não foi possível aplicar o tema ao EPUB.', error);
     }
+    applyThemeToActiveViews();
   };
 
   const setTheme = (theme) => {
@@ -929,6 +964,14 @@
   // Inicialização
   // ---------------------------------------------------------------------
 
+  const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => reject(new Error('Tempo limite ao ' + label + '.')), ms);
+    Promise.resolve(promise).then(
+      (value) => { window.clearTimeout(timer); resolve(value); },
+      (error) => { window.clearTimeout(timer); reject(error); }
+    );
+  });
+
   const init = async () => {
     applyPrefs();
     updateFlowUi();
@@ -945,6 +988,7 @@
 
     state.rendition.hooks.content.register((contents) => {
       attachContentListeners(contents);
+      applyThemeToContents(contents);
     });
 
     state.rendition.on('relocated', (location) => {
@@ -959,10 +1003,21 @@
 
     await state.book.ready;
 
+    // A geração de localizações pode demorar muito em livros grandes (ou nunca
+    // resolver em alguns EPUBs). Ela só serve para porcentagem/navegação por
+    // percentual, então nunca deve bloquear a abertura do livro.
     try {
-      await state.book.locations.generate(800);
-      state.locationsReady = true;
-      state.totalLocations = typeof state.book.locations.length === 'function' ? state.book.locations.length() : 0;
+      const generating = state.book.locations.generate(800);
+      Promise.resolve(generating)
+        .then(() => {
+          state.locationsReady = true;
+          state.totalLocations = typeof state.book.locations.length === 'function' ? state.book.locations.length() : 0;
+          const current = state.rendition?.currentLocation?.();
+          if (current?.start?.cfi) updateUi(percentFromCfi(current.start.cfi), state.chapter);
+        })
+        .catch((error) => {
+          console.info('[PracticeDay] Não foi possível gerar as localizações do EPUB.', error);
+        });
     } catch (error) {
       console.info('[PracticeDay] Não foi possível gerar as localizações do EPUB.', error);
     }
@@ -970,17 +1025,28 @@
     await state.book.loaded.navigation;
     renderToc(state.book.navigation?.toc || []);
 
-    applyBookTheme();
     updateUi(state.percent, '');
 
+    // Um CFI salvo pode não existir mais (arquivo substituído, edição
+    // diferente, capítulo removido). Nesses casos o display() nunca resolve e
+    // o leitor fica preso na tela de carregamento.
     const start = cfg.initialCfi || (state.locationsReady ? state.book.locations.cfiFromPercentage(Math.max(0, Math.min(1, state.percent / 100))) : '');
     try {
-      if (start) await state.rendition.display(start);
-      else await state.rendition.display();
+      if (start) await withTimeout(state.rendition.display(start), 8000, 'abrir a posição salva');
+      else await withTimeout(state.rendition.display(), 8000, 'abrir o livro');
     } catch (error) {
       console.info('[PracticeDay] Não foi possível abrir a posição salva; abrindo o início.', error);
-      await state.rendition.display();
+      try {
+        await withTimeout(state.rendition.display(), 8000, 'abrir o início');
+      } catch (fallbackError) {
+        console.info('[PracticeDay] Não foi possível abrir o início do EPUB.', fallbackError);
+      }
     }
+
+    // Agora que o capítulo existe, aplica o tema (fundo branco por padrão)
+    // dentro do iframe e mantém o container sincronizado.
+    applyBookTheme();
+    state.rendition.on('rendered', () => applyThemeToActiveViews());
 
     if (loading) loading.classList.add('d-none');
     renderBookmarks();
