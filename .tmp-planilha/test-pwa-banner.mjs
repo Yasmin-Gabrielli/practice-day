@@ -1,0 +1,25 @@
+﻿import { chromium } from "playwright";
+import fs from "node:fs";
+const base = "http://localhost/2025/practice-day/public";
+const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const state = fs.existsSync(".tmp-planilha/state-C.json") ? ".tmp-planilha/state-C.json" : undefined;
+const browser = await chromium.launch({ executablePath: chrome, headless: true });
+const context = await browser.newContext({ storageState: state, viewport: { width: 390, height: 844 }, locale: "pt-BR", isMobile: true, hasTouch: true });
+const page = await context.newPage();
+await page.goto(base + "/dashboard", { waitUntil: "networkidle" });
+await page.waitForTimeout(1000);
+await page.evaluate(() => {
+  const ev = new Event("beforeinstallprompt");
+  ev.prompt = async () => {};
+  ev.userChoice = Promise.resolve({ outcome: "dismissed" });
+  window.dispatchEvent(ev);
+});
+await page.waitForTimeout(600);
+const banner = await page.locator("[data-pwa-banner]").boundingBox().catch(() => null);
+console.log("BANNER", JSON.stringify(banner));
+const overflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+console.log("OVERFLOW_WITH_BANNER", JSON.stringify(overflow));
+const visible = await page.locator("[data-pwa-banner]").isVisible().catch(() => false);
+console.log("VISIBLE", visible, "TEXT", await page.locator("[data-pwa-banner]").innerText().catch(() => ""));
+await context.close();
+await browser.close();

@@ -1,0 +1,16 @@
+﻿import { chromium } from "playwright";
+import fs from "node:fs";
+const base = "http://localhost/2025/practice-day/public";
+const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const state = fs.existsSync(".tmp-planilha/state-C.json") ? ".tmp-planilha/state-C.json" : undefined;
+const browser = await chromium.launch({ executablePath: chrome, headless: true });
+const context = await browser.newContext({ storageState: state, viewport: { width: 1366, height: 1000 }, locale: "pt-BR", colorScheme: "light" });
+const page = await context.newPage();
+await page.goto(base + "/configuracoes", { waitUntil: "networkidle" });
+await page.waitForTimeout(800);
+await page.locator("[data-pwa-install-slot] button").first().click();
+await page.waitForTimeout(500);
+await page.locator(".pwa-dialog").screenshot({ path: "outputs/manual-utilizacao/imagens/21-pwa-instrucoes.png" });
+console.log("dialog", await page.locator(".pwa-dialog").boundingBox());
+await context.close();
+await browser.close();

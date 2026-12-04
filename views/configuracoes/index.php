@@ -246,6 +246,22 @@ require dirname(__DIR__) . '/layouts/header.php';
                     </div>
                 </section>
             </form>
+
+            <section class="settings-section card border-0 shadow-sm mt-4 mb-5" id="pwa-install-card">
+                <div class="card-body p-4 p-md-5">
+                    <p class="settings-section-label"><?= htmlspecialchars(Lang::get('settings.pwa_label'), ENT_QUOTES, 'UTF-8') ?></p>
+                    <h2 class="h4 mb-2"><?= htmlspecialchars(Lang::get('settings.pwa_title'), ENT_QUOTES, 'UTF-8') ?></h2>
+                    <p class="text-muted mb-3"><?= htmlspecialchars(Lang::get('settings.pwa_hint'), ENT_QUOTES, 'UTF-8') ?></p>
+                    <ul class="text-muted small mb-4">
+                        <li><?= htmlspecialchars(Lang::get('settings.pwa_benefit_1'), ENT_QUOTES, 'UTF-8') ?></li>
+                        <li><?= htmlspecialchars(Lang::get('settings.pwa_benefit_2'), ENT_QUOTES, 'UTF-8') ?></li>
+                        <li><?= htmlspecialchars(Lang::get('settings.pwa_benefit_3'), ENT_QUOTES, 'UTF-8') ?></li>
+                    </ul>
+                    <div data-pwa-install-slot></div>
+                    <p class="form-text mt-2 mb-0" data-pwa-status aria-live="polite"></p>
+                    <p class="form-text mb-0 mt-2"><?= htmlspecialchars(Lang::get('settings.pwa_note'), ENT_QUOTES, 'UTF-8') ?></p>
+                </div>
+            </section>
         </main>
     </div>
 </div>

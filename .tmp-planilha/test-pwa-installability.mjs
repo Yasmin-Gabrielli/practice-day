@@ -1,0 +1,28 @@
+﻿import { chromium } from "playwright";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+const base = "http://localhost/2025/practice-day/public";
+const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const state = JSON.parse(fs.readFileSync(".tmp-planilha/state-C.json", "utf8"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pd-pwa-final-"));
+const context = await chromium.launchPersistentContext(dir, { executablePath: chrome, headless: true, viewport: { width: 1366, height: 900 }, locale: "pt-BR" });
+if (state.cookies?.length) await context.addCookies(state.cookies);
+const page = await context.newPage();
+await page.goto(base + "/dashboard", { waitUntil: "networkidle" });
+await page.waitForTimeout(2500);
+const cdp = await context.newCDPSession(page);
+await cdp.send("Page.enable");
+const m = await cdp.send("Page.getAppManifest");
+const i = await cdp.send("Page.getInstallabilityErrors");
+const sw = await page.evaluate(async () => {
+  const reg = await navigator.serviceWorker.getRegistration();
+  return { controller: !!navigator.serviceWorker.controller, active: reg?.active?.state || null };
+});
+const keys = await page.evaluate(async () => await caches.keys());
+console.log("MANIFEST_ERRORS", JSON.stringify(m.errors || []));
+console.log("INSTALLABILITY", JSON.stringify(i.installabilityErrors || i));
+console.log("SW", JSON.stringify(sw));
+console.log("CACHES", JSON.stringify(keys));
+await context.close();
+fs.rmSync(dir, { recursive: true, force: true });

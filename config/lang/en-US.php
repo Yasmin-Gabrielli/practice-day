@@ -154,6 +154,13 @@ return [
     'settings.password.error.invalid' => 'The new password must have at least 8 characters, one letter and one number.',
     'settings.password.error.confirmation' => 'The new password confirmation does not match.',
     'settings.password.error.same' => 'The new password must be different from the current one.',
+    'settings.pwa_label' => 'App',
+    'settings.pwa_title' => 'Install PracticeDay',
+    'settings.pwa_hint' => 'Keep Practice Day close at hand. The app uses the same account and features as the website, with faster access.',
+    'settings.pwa_benefit_1' => 'Open it with one tap from your phone or computer home screen.',
+    'settings.pwa_benefit_2' => 'Use pages you already visited even when the internet is unstable.',
+    'settings.pwa_benefit_3' => 'Get updates automatically when you open the app.',
+    'settings.pwa_note' => 'Installation is handled by your browser and does not take up space like a traditional app.',
 
     // Settings errors
     'settings.error.user_not_found' => 'User not found.',

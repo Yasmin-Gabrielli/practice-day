@@ -1,0 +1,35 @@
+﻿import { chromium } from "playwright";
+import fs from "node:fs";
+const base = "http://localhost/2025/practice-day/public";
+const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const state = fs.existsSync(".tmp-planilha/state-C.json") ? ".tmp-planilha/state-C.json" : undefined;
+const browser = await chromium.launch({ executablePath: chrome, headless: true });
+const context = await browser.newContext({ storageState: state, viewport: { width: 390, height: 844 }, locale: "pt-BR", isMobile: true, hasTouch: true });
+const page = await context.newPage();
+await page.goto(base + "/configuracoes", { waitUntil: "networkidle" });
+await page.waitForTimeout(1200);
+const overflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+console.log("OVERFLOW", JSON.stringify(overflow));
+const card = await page.locator("#pwa-install-card").boundingBox();
+console.log("CARD", JSON.stringify(card));
+// Simulate install prompt to render banner
+await page.evaluate(() => {
+  const ev = new Event("beforeinstallprompt");
+  ev.prompt = async () => {};
+  ev.userChoice = Promise.resolve({ outcome: "dismissed" });
+  window.dispatchEvent(ev);
+});
+await page.waitForTimeout(500);
+const banner = await page.locator("[data-pwa-banner]").boundingBox().catch(() => null);
+console.log("BANNER", JSON.stringify(banner));
+const bannerOverflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+console.log("OVERFLOW_WITH_BANNER", JSON.stringify(bannerOverflow));
+await context.setOffline(true);
+await page.waitForTimeout(700);
+const chip = await page.locator("[data-pwa-offline]").boundingBox().catch(() => null);
+console.log("CHIP", JSON.stringify(chip));
+const chipOverflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }));
+console.log("OVERFLOW_WITH_CHIP", JSON.stringify(chipOverflow));
+await context.setOffline(false);
+await context.close();
+await browser.close();

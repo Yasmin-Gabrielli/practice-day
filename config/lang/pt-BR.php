@@ -154,6 +154,13 @@ return [
     'settings.password.error.invalid' => 'A nova senha deve ter ao menos 8 caracteres, uma letra e um número.',
     'settings.password.error.confirmation' => 'A confirmação da nova senha não confere.',
     'settings.password.error.same' => 'A nova senha deve ser diferente da senha atual.',
+    'settings.pwa_label' => 'Aplicativo',
+    'settings.pwa_title' => 'Instale o PracticeDay',
+    'settings.pwa_hint' => 'Tenha o Practice Day sempre à mão. O aplicativo usa a mesma conta e as mesmas funções do site, com acesso mais rápido.',
+    'settings.pwa_benefit_1' => 'Abra com um toque na tela inicial do celular ou computador.',
+    'settings.pwa_benefit_2' => 'Use as páginas já visitadas mesmo quando a internet estiver instável.',
+    'settings.pwa_benefit_3' => 'Receba atualizações automaticamente ao abrir o aplicativo.',
+    'settings.pwa_note' => 'A instalação é feita pelo navegador e não ocupa espaço como um aplicativo tradicional.',
 
     // Erros de configurações
     'settings.error.user_not_found' => 'Usuário não encontrado.',

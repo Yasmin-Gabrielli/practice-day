@@ -12,10 +12,20 @@
     <title><?php echo htmlspecialchars($title ?? 'PracticeDay', ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="icon" type="image/svg+xml" href="<?php echo \App\Helpers\Url::asset('assets/images/logos-practice-day/logo-practice-day.ico') ?>">
     <link rel="shortcut icon" href="<?php echo \App\Helpers\Url::asset('assets/images/logos-practice-day/logo-practice-day.ico') ?>">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo \App\Helpers\Url::to('/icons/favicon-32.png') ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo \App\Helpers\Url::to('/icons/favicon-16.png') ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo \App\Helpers\Url::to('/icons/apple-touch-icon.png') ?>">
+    <link rel="manifest" href="<?php echo \App\Helpers\Url::to('/manifest.webmanifest') ?>">
+    <meta name="application-name" content="PracticeDay">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PracticeDay">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="<?php echo \App\Helpers\Url::asset('assets/css/app.css') ?>" rel="stylesheet">
     <link href="<?php echo \App\Helpers\Url::asset('assets/css/theme.css') ?>" rel="stylesheet">
+    <link href="<?php echo \App\Helpers\Url::asset('assets/css/pwa.css') ?>" rel="stylesheet">
     <?php foreach ((array) ($extraStyles ?? []) as $styleHref): ?>
         <link href="<?php echo htmlspecialchars((string) $styleHref, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
     <?php endforeach; ?>
@@ -34,5 +44,6 @@
             --bs-primary-text: <?php echo $primaryText ?> !important;
         }
     </style>
+    <meta name="theme-color" content="<?php echo htmlspecialchars($primary, ENT_QUOTES, 'UTF-8') ?>">
 </head>
 <body class="<?php echo htmlspecialchars(implode(' ', UserTheme::bodyClasses()), ENT_QUOTES, 'UTF-8') ?>" style="<?php echo UserTheme::bodyStyle() ?>">
