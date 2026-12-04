@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Utilização - Practice Day</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#1f2937;--muted:#5b6472;--brand:#2563eb;--border:#dbe3ee;--ok:#166534;--warn:#92400e;}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.65;color:var(--text);background:var(--bg);font-size:18px}
+.skip{position:absolute;left:-9999px} .skip:focus{left:12px;top:12px;background:#fff;padding:10px;border:2px solid var(--brand);z-index:9}
+header{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;padding:32px 20px}
+header .wrap,main,.foot{max-width:1100px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2rem} h2{font-size:1.6rem;margin:0 0 12px} h3{font-size:1.2rem;margin:0 0 8px}
+p,li{max-width:75ch} .lead{font-size:1.1rem;max-width:75ch}
+main{padding:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.grid{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+nav.card{position:sticky;top:12px} nav ul{margin:0;padding-left:20px} nav li{margin:8px 0}
+a{color:#0b57d0} a:focus,button:focus{outline:3px solid #111;outline-offset:2px}
+img{width:100%;height:auto;border:1px solid var(--border);border-radius:10px;margin-top:10px;background:#fff}
+figure{margin:14px 0 0} figcaption{color:var(--muted);font-size:.95rem;margin-top:6px}
+.tip{background:#eff6ff;border-left:6px solid var(--brand);padding:12px 14px;border-radius:8px;margin:12px 0}
+.warn{background:#fffbeb;border-left:6px solid #d97706;padding:12px 14px;border-radius:8px;margin:12px 0}
+.ok{background:#f0fdf4;border-left:6px solid #16a34a;padding:12px 14px;border-radius:8px;margin:12px 0}
+.steps ol{padding-left:22px} .steps li{margin:8px 0}
+.tag{display:inline-block;background:#e8efff;color:#1e40af;padding:4px 10px;border-radius:999px;font-size:.9rem;margin-bottom:8px}
+.small{color:var(--muted);font-size:.95rem}
+.kbd{display:inline-block;border:1px solid #94a3b8;border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:#fff;font-size:.9rem}
+footer{padding:24px 20px 40px;color:var(--muted)}
+@media (max-width:900px){.grid{grid-template-columns:1fr} nav.card{position:static} body{font-size:17px}}
+@media print{nav.card{display:none} body{background:#fff} .card{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+<header role="banner">
+  <div class="wrap">
+    <p class="tag" style="background:#dbeafe;color:#1e3a8a">Manual para clientes</p>
+    <h1>Manual de Utilização do Practice Day</h1>
+    <p class="lead">Este guia mostra, passo a passo, como usar as principais funções do Practice Day. A linguagem foi pensada para ser simples, com imagens e instruções claras.</p>
+    <p class="small" style="color:#eaf2ff">Dica de acessibilidade: você pode aumentar o zoom do navegador (Ctrl e +) para ler com mais conforto.</p>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <div class="grid">
+    <nav class="card" aria-label="Sumário do manual">
+      <h2 style="font-size:1.2rem">Sumário</h2>
+      <ul>
+        <li><a href="#acesso">1. Acessar o sistema</a></li>
+        <li><a href="#dashboard">2. Tela inicial (Dashboard)</a></li>
+        <li><a href="#disciplinas">3. Disciplinas</a></li>
+        <li><a href="#arquivos">4. Meus arquivos (enviar, baixar, organizar)</a></li>
+        <li><a href="#favoritos">5. Favoritos e Lixeira</a></li>
+        <li><a href="#biblioteca">6. Biblioteca e leitura</a></li>
+        <li><a href="#camera">7. Câmera (guardar foto)</a></li>
+        <li><a href="#planner">8. Planner (tarefas)</a></li>
+        <li><a href="#calendario">9. Calendário</a></li>
+        <li><a href="#notas">10. Notas</a></li>
+        <li><a href="#busca">11. Busca</a></li>
+        <li><a href="#estatisticas">12. Estatísticas</a></li>
+        <li><a href="#notificacoes">13. Notificações</a></li>
+        <li><a href="#config">14. Configurações</a></li>
+        <li><a href="#pomodoro">15. Pomodoro</a></li>
+        <li><a href="#ajuda">16. Dicas e problemas comuns</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <section class="card" id="acesso">
+        <p class="tag">Comece por aqui</p>
+        <h2>1. Acessar o sistema</h2>
+        <p>Para usar o Practice Day, você precisa de uma conta.</p>
+        <div class="steps">
+          <h3>Como entrar (quem já tem conta)</h3>
+          <ol>
+            <li>Na tela de entrada, digite seu <strong>e-mail</strong> e sua <strong>senha</strong>.</li>
+            <li>Clique no botão <strong>Entrar</strong>.</li>
+            <li>Se os dados estiverem corretos, você verá a tela inicial.</li>
+          </ol>
+          <h3>Como criar uma conta (primeiro acesso)</h3>
+          <ol>
+            <li>Clique em <strong>Criar conta</strong>.</li>
+            <li>Preencha seu nome, e-mail e senha.</li>
+            <li>Confirme a senha e clique no botão de cadastro.</li>
+            <li>Depois, faça o login com o e-mail e a senha que você cadastrou.</li>
+          </ol>
+        </div>
+        <div class="tip"><strong>Dica:</strong> use uma senha que você lembre, mas que outras pessoas não consigam adivinhar.</div>
+        <p class="small"><strong>Para sair:</strong> clique em <strong>Sair</strong>, no fim do menu lateral.</p>
+        <figure>
+          <img src="imagens/01-login.png" alt="Tela de entrada do Practice Day com campos de e-mail e senha e botão Entrar.">
+          <figcaption>Imagem 1 — Tela de entrada (login).</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="dashboard">
+        <p class="tag">Visão geral</p>
+        <h2>2. Tela inicial (Dashboard)</h2>
+        <p>A tela inicial mostra um resumo do seu dia: tarefas, disciplinas, arquivos e notas. É o ponto de partida para acessar tudo.</p>
+        <div class="steps">
+          <ol>
+            <li>Use o <strong>menu lateral</strong> (à esquerda) para abrir as áreas do sistema.</li>
+            <li>Clique em um item do resumo para ver mais detalhes.</li>
+            <li>Use o sino de <strong>notificações</strong> (no topo) para ver avisos.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/02-dashboard.png" alt="Tela inicial do Practice Day com menu lateral e resumo de tarefas, disciplinas e arquivos.">
+          <figcaption>Imagem 2 — Tela inicial com resumo e menu.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="disciplinas">
+        <p class="tag">Organização</p>
+        <h2>3. Disciplinas</h2>
+        <p>As disciplinas ajudam você a separar seus materiais por matéria (por exemplo: Matemática, História, Português).</p>
+        <div class="steps">
+          <h3>Como criar uma disciplina</h3>
+          <ol>
+            <li>No menu, clique em <strong>Disciplinas</strong>.</li>
+            <li>Clique em <strong>Nova disciplina</strong>.</li>
+            <li>Escreva o nome, escolha uma cor/ícone (se quiser) e clique em <strong>Salvar</strong>.</li>
+          </ol>
+          <h3>Como editar ou excluir</h3>
+          <ol>
+            <li>Abra a disciplina desejada.</li>
+            <li>Use o botão de <strong>Editar</strong> para mudar o nome/cor.</li>
+            <li>Use o botão de <strong>Excluir</strong> para remover a disciplina.</li>
+          </ol>
+        </div>
+        <div class="warn"><strong>Atenção:</strong> ao excluir uma disciplina, os arquivos e tarefas ligados a ela <strong>não são apagados</strong>. Eles continuam no seu perfil, mas ficam “sem disciplina”.</div>
+        <figure>
+          <img src="imagens/03-disciplinas.png" alt="Tela de disciplinas mostrando a lista de matérias cadastradas.">
+          <figcaption>Imagem 3 — Lista de disciplinas.</figcaption>
+        </figure>
+        <figure>
+          <img src="imagens/04-nova-disciplina.png" alt="Janela para criar nova disciplina com campo de nome e opções de cor e ícone.">
+          <figcaption>Imagem 4 — Criando uma nova disciplina.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="arquivos">
+        <p class="tag">Materiais</p>
+        <h2>4. Meus arquivos (enviar, baixar e organizar)</h2>
+        <p>Aqui você guarda seus materiais de estudo: PDF, livros digitais (EPUB), textos, imagens e documentos.</p>
+        <div class="steps">
+          <h3>Como enviar um arquivo</h3>
+          <ol>
+            <li>No menu, clique em <strong>Meus Arquivos</strong>.</li>
+            <li>Clique no botão <strong>Enviar arquivo</strong> (ou “Upload”).</li>
+            <li>Escolha o arquivo no seu computador/celular.</li>
+            <li>(Opcional) Escolha a disciplina e a pasta.</li>
+            <li>Clique em <strong>Enviar</strong>.</li>
+          </ol>
+          <h3>Como organizar em pastas</h3>
+          <ol>
+            <li>Clique em <strong>Nova pasta</strong>.</li>
+            <li>Dê um nome à pasta e salve.</li>
+            <li>Você também pode criar uma pasta dentro de outra (subpasta).</li>
+          </ol>
+          <h3>Como baixar um arquivo</h3>
+          <ol>
+            <li>Encontre o arquivo na lista.</li>
+            <li>Clique no botão de <strong>Download</strong> (ícone de baixar).</li>
+          </ol>
+        </div>
+        <div class="tip"><strong>Formatos aceitos:</strong> PDF, EPUB, DOCX, TXT, PNG e JPG.</div>
+        <figure>
+          <img src="imagens/05-arquivos.png" alt="Tela Meus Arquivos com botões de envio e lista de arquivos.">
+          <figcaption>Imagem 5 — Tela de arquivos.</figcaption>
+        </figure>
+        <figure>
+          <img src="imagens/06-upload-arquivo.png" alt="Janela de envio de arquivo com campo para escolher arquivo e disciplina.">
+          <figcaption>Imagem 6 — Envio de arquivo.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="favoritos">
+        <p class="tag">Acesso rápido</p>
+        <h2>5. Favoritos e Lixeira</h2>
+        <h3>Favoritos</h3>
+        <p>Use Favoritos para guardar os arquivos que você mais usa.</p>
+        <div class="steps">
+          <ol>
+            <li>Na lista de arquivos, clique na <strong>estrela</strong> ao lado do arquivo.</li>
+            <li>Depois, abra o menu <strong>Favoritos</strong> (ou a aba Favoritos em Meus Arquivos) para ver só esses itens.</li>
+            <li>Para desmarcar, clique na estrela novamente.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/07-favoritos.png" alt="Tela de Favoritos com arquivos marcados com estrela.">
+          <figcaption>Imagem 7 — Tela de Favoritos.</figcaption>
+        </figure>
+
+        <h3>Lixeira</h3>
+        <p>Quando você exclui um arquivo, ele vai para a Lixeira. Assim, você pode recuperar se mudar de ideia.</p>
+        <div class="steps">
+          <ol>
+            <li>Exclua o arquivo na tela de arquivos.</li>
+            <li>Abra <strong>Lixeira</strong> no menu.</li>
+            <li>Clique em <strong>Restaurar</strong> para devolver o arquivo.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/08-lixeira.png" alt="Tela da Lixeira com opção de restaurar arquivos.">
+          <figcaption>Imagem 8 — Lixeira.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="biblioteca">
+        <p class="tag">Leitura</p>
+        <h2>6. Biblioteca e leitura</h2>
+        <p>A Biblioteca reúne seus arquivos de leitura (PDF e EPUB) para você continuar de onde parou.</p>
+        <div class="steps">
+          <h3>Como usar</h3>
+          <ol>
+            <li>No menu, clique em <strong>Biblioteca</strong>.</li>
+            <li>Clique em <strong>Adicionar arquivo</strong> e escolha um PDF ou EPUB que já esteja em Meus Arquivos.</li>
+            <li>Na estante, clique em <strong>Ler agora</strong> (ou <strong>Continuar leitura</strong>).</li>
+            <li>Quando você fechar e voltar, o sistema tenta guardar seu progresso de leitura.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/09-biblioteca.png" alt="Tela da Biblioteca com livros na estante e botão para continuar leitura.">
+          <figcaption>Imagem 9 — Biblioteca.</figcaption>
+        </figure>
+        <figure>
+          <img src="imagens/09b-leitor-epub.png" alt="Leitor de livro digital aberto no Practice Day.">
+          <figcaption>Imagem 10 — Leitor de livro (EPUB).</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="camera">
+        <p class="tag">Foto de material</p>
+        <h2>7. Câmera (guardar foto)</h2>
+        <p>Use a Câmera para fotografar um material (quadro, página, anotação) e guardar no sistema.</p>
+        <div class="steps">
+          <ol>
+            <li>No menu, clique em <strong>Câmera</strong>.</li>
+            <li>Clique em <strong>Abrir câmera</strong> (ou selecione uma imagem do aparelho).</li>
+            <li>Tire a foto e confira a imagem.</li>
+            <li>Escreva um <strong>nome</strong> para a foto e escolha a disciplina (se quiser).</li>
+            <li>Clique em <strong>Salvar imagem</strong>.</li>
+          </ol>
+        </div>
+        <div class="tip"><strong>Dica:</strong> deixe o local bem iluminado para a foto ficar mais fácil de ler.</div>
+        <figure>
+          <img src="imagens/10-camera.png" alt="Tela da Câmera com botões para abrir câmera, tirar foto e salvar imagem.">
+          <figcaption>Imagem 11 — Tela da Câmera.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="planner">
+        <p class="tag">Tarefas</p>
+        <h2>8. Planner (tarefas)</h2>
+        <p>O Planner ajuda você a controlar suas tarefas de estudo.</p>
+        <div class="steps">
+          <h3>Como criar uma tarefa</h3>
+          <ol>
+            <li>No menu, clique em <strong>Planner</strong>.</li>
+            <li>Clique em <strong>Nova tarefa</strong>.</li>
+            <li>Preencha título, data/hora, prioridade e disciplina (se quiser).</li>
+            <li>Clique em <strong>Salvar</strong>.</li>
+          </ol>
+          <h3>O que dá para fazer na tarefa</h3>
+          <ul>
+            <li>Marcar o andamento (a fazer / em andamento / concluída).</li>
+            <li>Adicionar um checklist (lista de passos).</li>
+            <li>Anexar um arquivo.</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="imagens/11-planner.png" alt="Tela do Planner com lista de tarefas.">
+          <figcaption>Imagem 12 — Planner.</figcaption>
+        </figure>
+        <figure>
+          <img src="imagens/12-nova-tarefa.png" alt="Janela de nova tarefa com campos de título, data, prioridade e descrição.">
+          <figcaption>Imagem 13 — Criando uma tarefa.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="calendario">
+        <p class="tag">Datas importantes</p>
+        <h2>9. Calendário</h2>
+        <p>O Calendário mostra seus eventos e também as tarefas que têm data.</p>
+        <div class="steps">
+          <h3>Como criar um evento</h3>
+          <ol>
+            <li>No menu, clique em <strong>Calendário</strong>.</li>
+            <li>Clique em <strong>Novo Evento</strong>.</li>
+            <li>Preencha o título, a data, o tipo de evento e, se quiser, adicione lembretes.</li>
+            <li>Clique em <strong>Criar Evento</strong>.</li>
+          </ol>
+          <h3>Como ver ou editar</h3>
+          <ol>
+            <li>Clique em um evento na lista <strong>Próximos Eventos</strong> ou no calendário.</li>
+            <li>Use <strong>Editar</strong> para alterar ou <strong>Excluir</strong> para remover.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/13-calendario.png" alt="Tela de calendário com eventos e tarefas marcados.">
+          <figcaption>Imagem 14 — Calendário.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="notas">
+        <p class="tag">Anotações</p>
+        <h2>10. Notas</h2>
+        <p>Use Notas para guardar informações rápidas das aulas ou lembretes de estudo.</p>
+        <div class="steps">
+          <ol>
+            <li>No menu, clique em <strong>Notas</strong>.</li>
+            <li>Clique em <strong>Nova nota</strong>.</li>
+            <li>Escreva o título e o conteúdo.</li>
+            <li>Salve a nota.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/14-notas.png" alt="Tela de notas com lista de anotações.">
+          <figcaption>Imagem 15 — Notas.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="busca">
+        <p class="tag">Encontrar rápido</p>
+        <h2>11. Busca</h2>
+        <p>A Busca ajuda você a encontrar o que precisa sem ficar procurando pasta por pasta.</p>
+        <div class="steps">
+          <ol>
+            <li>Clique na área de busca (no topo) ou abra a página de Busca.</li>
+            <li>Digite uma palavra, como o nome de um arquivo, disciplina, nota ou tarefa.</li>
+            <li>Clique no resultado para abrir.</li>
+          </ol>
+        </div>
+        <div class="tip"><strong>Dica:</strong> se não encontrar de primeira, tente outra palavra (por exemplo, parte do nome).</div>
+        <figure>
+          <img src="imagens/15-busca.png" alt="Tela de busca mostrando resultados para uma pesquisa.">
+          <figcaption>Imagem 16 — Busca.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="estatisticas">
+        <p class="tag">Acompanhamento</p>
+        <h2>12. Estatísticas</h2>
+        <p>Na tela de Estatísticas você vê um resumo do seu uso e do seu progresso.</p>
+        <div class="steps">
+          <ol>
+            <li>No menu, clique em <strong>Estatísticas</strong>.</li>
+            <li>Veja os indicadores e gráficos disponíveis.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/16-estatisticas.png" alt="Tela de estatísticas com indicadores de estudo.">
+          <figcaption>Imagem 17 — Estatísticas.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="notificacoes">
+        <p class="tag">Avisos</p>
+        <h2>13. Notificações</h2>
+        <p>O Practice Day mostra avisos dentro do sistema (pelo sino no topo) para lembrar tarefas e eventos.</p>
+        <div class="steps">
+          <ol>
+            <li>Clique no ícone de <strong>sino</strong> no topo da tela.</li>
+            <li>Leia os avisos.</li>
+            <li>Você pode marcar como visualizada ou abrir a central de notificações.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/17-notificacoes.png" alt="Central de notificações do Practice Day.">
+          <figcaption>Imagem 18 — Notificações.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="config">
+        <p class="tag">Deixe do seu jeito</p>
+        <h2>14. Configurações</h2>
+        <p>Em Configurações você pode personalizar o sistema para ficar mais confortável de usar.</p>
+        <div class="steps">
+          <ol>
+            <li>No menu, clique em <strong>Configurações</strong>.</li>
+            <li>Altere o que preferir: tema (claro/escuro), cor, tamanho da letra, idioma, foto de perfil e papel de fundo.</li>
+            <li>Escolha quais partes quer ver na tela inicial (widgets).</li>
+            <li>Clique em <strong>Salvar</strong>.</li>
+          </ol>
+        </div>
+        <div class="tip"><strong>Dica de conforto:</strong> se a leitura estiver difícil, aumente o tamanho da fonte ou use o tema escuro.</div>
+        <figure>
+          <img src="imagens/18-configuracoes.png" alt="Tela de configurações com opções de aparência, idioma e widgets.">
+          <figcaption>Imagem 19 — Configurações.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="pomodoro">
+        <p class="tag">Foco nos estudos</p>
+        <h2>15. Pomodoro</h2>
+        <p>O Pomodoro é um cronômetro para ajudar você a estudar com pausas.</p>
+        <div class="steps">
+          <ol>
+            <li>No menu, clique em <strong>Pomodoro</strong>.</li>
+            <li>Ajuste o tempo (se quiser) e clique em iniciar.</li>
+            <li>Quando o tempo acabar, faça uma pausa e volte quando estiver pronto.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="imagens/19-pomodoro.png" alt="Tela do Pomodoro com cronômetro.">
+          <figcaption>Imagem 20 — Pomodoro.</figcaption>
+        </figure>
+      </section>
+
+      <section class="card" id="ajuda">
+        <p class="tag">Ajuda rápida</p>
+        <h2>16. Dicas e problemas comuns</h2>
+        <h3>Não consigo entrar</h3>
+        <ul>
+          <li>Confira se o e-mail foi digitado corretamente.</li>
+          <li>Verifique se a senha está correta (atenção a letras maiúsculas/minúsculas).</li>
+        </ul>
+        <h3>Não achei um arquivo</h3>
+        <ul>
+          <li>Use a <strong>Busca</strong> pelo nome do arquivo.</li>
+          <li>Veja se o arquivo está na <strong>Lixeira</strong>.</li>
+        </ul>
+        <h3>O site parece pequeno ou difícil de ler</h3>
+        <ul>
+          <li>Aumente o zoom do navegador (<span class="kbd">Ctrl</span> + <span class="kbd">+</span>).</li>
+          <li>Em <strong>Configurações</strong>, aumente o tamanho da fonte ou ative o tema escuro.</li>
+        </ul>
+        <h3>Posso usar sem internet?</h3>
+        <p>No momento, o Practice Day precisa de conexão com o servidor para funcionar corretamente.</p>
+        <div class="ok"><strong>Precisa de ajuda humana?</strong> Procure a pessoa responsável pelo suporte do Practice Day e informe o que você estava tentando fazer e o que apareceu na tela.</div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot" role="contentinfo">
+  <p><strong>Practice Day</strong> — Manual de Utilização (versão para cliente).<br>
+  Linguagem simples, imagens ilustrativas e estrutura pensada para facilitar a leitura.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "cookies": [
+    {
+      "name": "practice_day_session",
+      "value": "m91e44ddfes942ap6p8vlgcemm",
+      "domain": "localhost",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "user": {
+    "key": "D",
+    "nome": "QA Yasmin D",
+    "email": "qa.d@practiceday.test",
+    "senha": "Teste1234"
+  }
+}

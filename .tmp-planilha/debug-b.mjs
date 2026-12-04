@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import { base, users, newBrowser, newPage, login, post, csrf, disciplineId, query } from './qa-lib.mjs';
+const stateB = JSON.parse(fs.readFileSync('state-B.json','utf8'));
+const browser = await newBrowser();
+const {context,page} = await newPage(browser,stateB);
+await page.goto(base+'/dashboard');
+console.log('start', page.url());
+if(page.url().includes('/login')) await login(page, stateB.user);
+console.log('after login', page.url(), await page.locator('body').innerText().then(t=>t.slice(0,200)));
+console.log('csrf', (await csrf(page)).slice(0,10));
+console.log('post', await post(page,'/disciplinas',{nome:'Teste B Debug',cor:'#123456',icone:'bi-book'}));
+console.log(await page.locator('body').innerText().then(t=>t.slice(0,500)));
+console.log('did', disciplineId('Teste B Debug', users.B.email));
+console.log('all B', query(`SELECT id,nome FROM disciplinas WHERE usuario_id=(SELECT id FROM usuarios WHERE email='qa.b@practiceday.test')`));
+await context.close(); await browser.close();

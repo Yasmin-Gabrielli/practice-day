@@ -1,0 +1,32 @@
+﻿{
+  "A": {
+    "userId": null,
+    "urlAfter": "http://localhost/2025/practice-day/public/login",
+    "flash": [
+      "ACESSE SUA CONTA",
+      "Conta criada. Entre com seu e-mail e senha.",
+      "E-mail",
+      "Senha",
+      "Ainda n├úo possui uma conta?",
+      "Criar conta"
+    ],
+    "failedRequests": [],
+    "afterLogin": "http://localhost/2025/practice-day/public/dashboard",
+    "authCheckStatus": 200
+  },
+  "B": {
+    "userId": null,
+    "urlAfter": "http://localhost/2025/practice-day/public/login",
+    "flash": [
+      "ACESSE SUA CONTA",
+      "Conta criada. Entre com seu e-mail e senha.",
+      "E-mail",
+      "Senha",
+      "Ainda n├úo possui uma conta?",
+      "Criar conta"
+    ],
+    "failedRequests": [],
+    "afterLogin": "http://localhost/2025/practice-day/public/dashboard",
+    "authCheckStatus": 200
+  }
+}
