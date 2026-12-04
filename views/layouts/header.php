@@ -6,15 +6,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <?php if (!empty($csrfToken)): ?>
+    <?php if (! empty($csrfToken)): ?>
         <meta name="csrf-token" content="<?php echo htmlspecialchars((string) $csrfToken, ENT_QUOTES, 'UTF-8') ?>">
     <?php endif; ?>
     <title><?php echo htmlspecialchars($title ?? 'PracticeDay', ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="icon" type="image/svg+xml" href="<?php echo \App\Helpers\Url::asset('assets/images/logos-practice-day/logo-practice-day.ico') ?>">
     <link rel="shortcut icon" href="<?php echo \App\Helpers\Url::asset('assets/images/logos-practice-day/logo-practice-day.ico') ?>">
-    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo \App\Helpers\Url::to('/icons/favicon-32.png') ?>">
-    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo \App\Helpers\Url::to('/icons/favicon-16.png') ?>">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo \App\Helpers\Url::to('/icons/apple-touch-icon.png') ?>">
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo \App\Helpers\Url::to('assets/images/logo-practice-day.ico') ?>">
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo \App\Helpers\Url::to('assets/images/logo-practice-day.ico') ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo \App\Helpers\Url::to('assets/images/logo-practice-day.ico') ?>">
     <link rel="manifest" href="<?php echo \App\Helpers\Url::to('/manifest.webmanifest') ?>">
     <meta name="application-name" content="PracticeDay">
     <meta name="mobile-web-app-capable" content="yes">
