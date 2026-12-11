@@ -5,6 +5,7 @@ $userName   = (string) ($userName ?? '');
 $userAvatar = $userAvatar ?? null;
 $avatarInitial = $userName !== '' ? mb_strtoupper(mb_substr($userName, 0, 1)) : '?';
 $pendingCount  = (int) ($_SESSION['notification_pending_count'] ?? 0);
+$globalSearchQuery = trim((string) ($query ?? ($_GET['q'] ?? '')));
 ?>
 <header class="app-navbar">
     <button class="icon-button hamburger-btn d-lg-none" type="button"
@@ -14,6 +15,21 @@ $pendingCount  = (int) ($_SESSION['notification_pending_count'] ?? 0);
         <i class="bi bi-list"></i>
     </button>
     <a class="mobile-brand d-lg-none" href="<?= Url::to('/') ?>"><span class="brand-mark"><i class="bi bi-journal-check"></i></span><span>PracticeDay</span></a>
+
+    <form class="global-search" role="search" method="get" action="<?= Url::to('/busca') ?>"
+          data-suggest-url="<?= htmlspecialchars(Url::to('/busca/sugestoes'), ENT_QUOTES, 'UTF-8') ?>"
+          aria-label="<?= htmlspecialchars(Lang::get('topbar.search_aria'), ENT_QUOTES, 'UTF-8') ?>">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <label class="visually-hidden" for="global-search-input"><?= htmlspecialchars(Lang::get('topbar.search_aria'), ENT_QUOTES, 'UTF-8') ?></label>
+        <input id="global-search-input" type="search" name="q"
+               value="<?= htmlspecialchars($globalSearchQuery, ENT_QUOTES, 'UTF-8') ?>"
+               placeholder="<?= htmlspecialchars(Lang::get('topbar.search_placeholder'), ENT_QUOTES, 'UTF-8') ?>"
+               autocomplete="off" spellcheck="false">
+        <kbd class="global-search-kbd d-none d-md-inline" aria-hidden="true">Ctrl K</kbd>
+        <button class="global-search-submit" type="submit" aria-label="<?= htmlspecialchars(Lang::get('topbar.search_submit'), ENT_QUOTES, 'UTF-8') ?>">
+            <i class="bi bi-arrow-return-left" aria-hidden="true"></i>
+        </button>
+    </form>
 
     <div class="navbar-actions ms-auto">
         <button type="button" class="icon-button notif-bell-btn <?= $pendingCount > 0 ? 'has-pending' : '' ?>"

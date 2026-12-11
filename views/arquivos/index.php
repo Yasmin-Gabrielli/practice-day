@@ -210,8 +210,9 @@ require dirname(__DIR__) . '/layouts/header.php';
             <!-- Toolbar de Busca e Disciplina -->
             <div class="fm-toolbar">
                 <div class="fm-search-wrap">
-                    <i class="bi bi-search"></i>
-                    <input id="fm-live-search" type="search" placeholder="Buscar por nome, extensão ou disciplina..." value="<?= htmlspecialchars($currentSearch, ENT_QUOTES, 'UTF-8') ?>">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <label class="visually-hidden" for="fm-live-search">Buscar arquivos por nome, extensão, disciplina, pasta ou etiqueta</label>
+                    <input id="fm-live-search" type="search" placeholder="Buscar por nome, extensão, disciplina, pasta ou etiqueta..." value="<?= htmlspecialchars($currentSearch, ENT_QUOTES, 'UTF-8') ?>">
                 </div>
 
                 <div class="fm-filters">
@@ -222,7 +223,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                         <?php if ($currentFilter !== 'todos'): ?>
                             <input type="hidden" name="filtro" value="<?= htmlspecialchars($currentFilter, ENT_QUOTES, 'UTF-8') ?>">
                         <?php endif; ?>
-                        <select class="fm-select" name="disciplina" onchange="this.form.submit()">
+                        <select class="fm-select" name="disciplina" aria-label="Filtrar por disciplina" onchange="this.form.submit()">
                             <option value="">Todas as disciplinas</option>
                             <?php foreach ($disciplines as $d): ?>
                                 <option value="<?= htmlspecialchars((string) $d['id'], ENT_QUOTES, 'UTF-8') ?>" <?= $currentDiscipline === (string) $d['id'] ? 'selected' : '' ?>>

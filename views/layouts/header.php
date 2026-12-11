@@ -16,6 +16,22 @@
     <link rel="icon" type="image/png" sizes="16x16" href="<?php echo \App\Helpers\Url::to('assets/images/logo-practice-day.ico') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo \App\Helpers\Url::to('assets/images/logo-practice-day.ico') ?>">
     <link rel="manifest" href="<?php echo \App\Helpers\Url::to('/manifest.webmanifest') ?>">
+    <script>
+        /* Captura o evento de instalação o quanto antes para que o botão
+           "Instalar" sempre consiga abrir a janela nativa de instalação,
+           mesmo quando o pwa.js ainda não terminou de carregar. */
+        window.__pdInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (event) {
+            /* No celular escondemos a faixa automática do navegador (temos a nossa).
+               No computador mantemos o ícone nativo de instalação da barra de endereço. */
+            var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent)
+                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (isMobile) {
+                event.preventDefault();
+            }
+            window.__pdInstallPrompt = event;
+        });
+    </script>
     <meta name="application-name" content="PracticeDay">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">

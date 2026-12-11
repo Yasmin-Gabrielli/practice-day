@@ -16,9 +16,17 @@ final class Url
     {
         $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
         if (str_ends_with($base, '/public')) {
-            $parent = substr($base, 0, -strlen('/public'));
-            return ($parent === '' ? '' : $parent) . '/' . ltrim($path, '/');
+            $base = substr($base, 0, -strlen('/public'));
         }
-        return ($base === '' ? '' : $base) . '/' . ltrim($path, '/');
+        $url = ($base === '' ? '' : $base) . '/' . ltrim($path, '/');
+
+        // Fingerprint por data de modificação: garante que navegadores e o
+        // service worker peguem a versão nova sempre que o arquivo mudar.
+        $file = dirname(__DIR__, 2) . '/' . ltrim($path, '/');
+        if (is_file($file)) {
+            $url .= '?v=' . filemtime($file);
+        }
+
+        return $url;
     }
 }

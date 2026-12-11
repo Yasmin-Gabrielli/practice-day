@@ -30,6 +30,7 @@ return [
     // Barra superior
     'topbar.search_aria' => 'Pesquisa global',
     'topbar.search_placeholder' => 'Pesquisar no PracticeDay',
+    'topbar.search_submit' => 'Pesquisar',
     'topbar.notifications' => 'Notificações',
     'topbar.notifications_title' => 'Notificações (:count pendentes)',
     'topbar.notifications_badge' => ':count notificações pendentes',
@@ -156,11 +157,12 @@ return [
     'settings.password.error.same' => 'A nova senha deve ser diferente da senha atual.',
     'settings.pwa_label' => 'Aplicativo',
     'settings.pwa_title' => 'Instale o PracticeDay',
-    'settings.pwa_hint' => 'Tenha o Practice Day sempre à mão. O aplicativo usa a mesma conta e as mesmas funções do site, com acesso mais rápido.',
+    'settings.pwa_hint' => 'Tenha o Practice Day sempre à mão. Clique em "Instalar aplicativo" para baixar o app neste dispositivo, usando a mesma conta e as mesmas funções do site.',
     'settings.pwa_benefit_1' => 'Abra com um toque na tela inicial do celular ou computador.',
     'settings.pwa_benefit_2' => 'Use as páginas já visitadas mesmo quando a internet estiver instável.',
     'settings.pwa_benefit_3' => 'Receba atualizações automaticamente ao abrir o aplicativo.',
-    'settings.pwa_note' => 'A instalação é feita pelo navegador e não ocupa espaço como um aplicativo tradicional.',
+    'settings.pwa_install_button' => 'Instalar aplicativo',
+    'settings.pwa_note' => 'No computador, a instalação é feita pelo Chrome ou Edge e cria um atalho na área de trabalho. No celular, o app vai para a tela inicial. Não ocupa espaço como um aplicativo tradicional.',
 
     // Erros de configurações
     'settings.error.user_not_found' => 'Usuário não encontrado.',

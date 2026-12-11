@@ -63,7 +63,7 @@ require dirname(__DIR__) . '/layouts/header.php';
                 <div class="col-12 col-xl-3">
                     <div class="card border-0 shadow-sm">
                         <div class="card-header bg-transparent border-0 pt-4 px-4 pb-2">
-                            <h5 class="mb-0 fw-bold">Próximos Eventos</h5>
+                            <h2 class="h5 mb-0 fw-bold">Próximos Eventos</h2>
                         </div>
                         <div class="card-body px-4">
                             <?php if (empty($upcoming)): ?>
@@ -274,12 +274,25 @@ document.addEventListener('DOMContentLoaded', function() {
             right: 'dayGridMonth,timeGridWeek,listWeek'
         },
         events: '<?= Url::to('/calendario/events') ?>',
+        datesSet: function() {
+            markCalendarIcons();
+        },
         eventClick: function(info) {
             info.jsEvent.preventDefault();
             showViewItem(info.event.extendedProps.is_task === true, info.event.extendedProps.real_id);
         }
     });
     calendar.render();
+    markCalendarIcons();
+
+    // Os ícones de navegação do FullCalendar são decorativos: o botão que
+    // os contém já possui nome acessível (title), então os escondemos dos
+    // leitores de tela para evitar imagens sem texto alternativo.
+    function markCalendarIcons() {
+        calendarEl.querySelectorAll('.fc-icon').forEach(function(icon) {
+            icon.setAttribute('aria-hidden', 'true');
+        });
+    }
 
     function showViewItem(isTask, id) {
         const endpoint = isTask ? 'tarefa/' + encodeURIComponent(id) + '/view' : encodeURIComponent(id) + '/view';

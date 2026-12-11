@@ -59,8 +59,24 @@ final class FileRepository extends Repository
         }
 
         if ($search !== null && trim($search) !== '') {
-            $sql .= ' AND (a.nome_original LIKE :s OR a.extensao LIKE :s OR d.nome LIKE :s)';
-            $params['s'] = '%' . trim($search) . '%';
+            $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], trim($search));
+            $like = '%' . $escaped . '%';
+            $params['s_nome'] = $like;
+            $params['s_extensao'] = $like;
+            $params['s_disciplina'] = $like;
+            $params['s_pasta'] = $like;
+            $params['s_etiqueta'] = $like;
+            $sql .= ' AND (
+                a.nome_original LIKE :s_nome
+                OR a.extensao LIKE :s_extensao
+                OR d.nome LIKE :s_disciplina
+                OR p.nome LIKE :s_pasta
+                OR EXISTS (
+                    SELECT 1 FROM tags_arquivo ta_search
+                    JOIN tags t_search ON t_search.id = ta_search.tag_id
+                    WHERE ta_search.arquivo_id = a.id AND t_search.nome LIKE :s_etiqueta
+                )
+            )';
         }
 
         $sql .= ' GROUP BY a.id ORDER BY a.criado_em DESC';

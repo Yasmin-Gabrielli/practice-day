@@ -15,7 +15,7 @@
 
 ?>
 
-<aside class="app-sidebar d-none d-lg-flex flex-column">
+<aside class="app-sidebar d-none d-lg-flex flex-column" aria-label="<?php echo htmlspecialchars(Lang::get('nav.main_aria'), ENT_QUOTES, 'UTF-8') ?>">
 
     <div class="sidebar-header flex-shrink-0">
         <a class="app-brand" href="<?php echo Url::to('/') ?>"><span class="brand-mark"><img src="<?php echo \App\Helpers\Url::asset('assets/images/logos-practice-day/logo-practice-day.svg') ?>" alt=""></span><span>PracticeDay</span></a>

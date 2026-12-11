@@ -212,6 +212,16 @@
   margin: 8px 0;
 }
 
+.pwa-dialog-hint {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #f0c36d;
+  border-radius: 10px;
+  background: #fffbeb;
+  color: #7c4a03;
+  font-size: .88rem;
+}
+
 .pwa-dialog-actions {
   display: flex;
   justify-content: flex-end;
@@ -227,6 +237,12 @@
 [data-bs-theme="dark"] .pwa-dialog p,
 [data-bs-theme="dark"] .pwa-dialog li {
   color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .pwa-dialog-hint {
+  border-color: #92400e;
+  background: #451a03;
+  color: #fde68a;
 }
 
 @media (max-width: 575.98px) {

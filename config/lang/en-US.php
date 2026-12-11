@@ -30,6 +30,7 @@ return [
     // Top bar
     'topbar.search_aria' => 'Global search',
     'topbar.search_placeholder' => 'Search in PracticeDay',
+    'topbar.search_submit' => 'Search',
     'topbar.notifications' => 'Notifications',
     'topbar.notifications_title' => 'Notifications (:count pending)',
     'topbar.notifications_badge' => ':count pending notifications',
@@ -156,11 +157,12 @@ return [
     'settings.password.error.same' => 'The new password must be different from the current one.',
     'settings.pwa_label' => 'App',
     'settings.pwa_title' => 'Install PracticeDay',
-    'settings.pwa_hint' => 'Keep Practice Day close at hand. The app uses the same account and features as the website, with faster access.',
+    'settings.pwa_hint' => 'Keep Practice Day close at hand. Click "Install app" to download it on this device, using the same account and features as the website.',
     'settings.pwa_benefit_1' => 'Open it with one tap from your phone or computer home screen.',
     'settings.pwa_benefit_2' => 'Use pages you already visited even when the internet is unstable.',
     'settings.pwa_benefit_3' => 'Get updates automatically when you open the app.',
-    'settings.pwa_note' => 'Installation is handled by your browser and does not take up space like a traditional app.',
+    'settings.pwa_install_button' => 'Install app',
+    'settings.pwa_note' => 'On a computer, installation is handled by Chrome or Edge and creates a desktop shortcut. On your phone, the app goes to the home screen. It does not take up space like a traditional app.',
 
     // Settings errors
     'settings.error.user_not_found' => 'User not found.',

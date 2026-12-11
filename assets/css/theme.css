@@ -62,6 +62,12 @@
    --bs-tertiary-bg: var(--app-surface-3);
    --bs-border-color: var(--app-border);
    --bs-border-color-translucent: rgba(15, 23, 42, .12);
+
+   /* Links com contraste suficiente sobre superfícies claras */
+   --bs-link-color: #0b5ed7;
+   --bs-link-color-rgb: 11, 94, 215;
+   --bs-link-hover-color: #084298;
+   --bs-link-hover-color-rgb: 8, 66, 152;
 }
 
 /* ============================================================
@@ -119,6 +125,12 @@
    --bs-tertiary-bg: var(--app-surface-3);
    --bs-border-color: var(--app-border);
    --bs-border-color-translucent: rgba(226, 232, 240, .14);
+
+   /* Links com contraste suficiente sobre superfícies escuras */
+   --bs-link-color: #8ab4f8;
+   --bs-link-color-rgb: 138, 180, 248;
+   --bs-link-hover-color: #aecbfa;
+   --bs-link-hover-color-rgb: 174, 203, 250;
 }
 
 /* ============================================================
@@ -259,6 +271,17 @@
 [data-bs-theme="dark"] .btn-outline-primary {
    --bs-btn-color: color-mix(in srgb, var(--bs-primary) 45%, #ffffff);
    --bs-btn-border-color: color-mix(in srgb, var(--bs-primary) 55%, #ffffff);
+}
+
+/* Botões neutros com texto legível nos dois temas */
+.btn-outline-secondary {
+   --bs-btn-color: #566173;
+   --bs-btn-border-color: #7a8794;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+   --bs-btn-color: #cbd5e1;
+   --bs-btn-border-color: #64748b;
 }
 
 /* Badges sólidos: texto sempre legível */
@@ -955,6 +978,10 @@ pre.bg-dark {
 }
 
 /* Autenticação — textos auxiliares com contraste suficiente */
+.auth-privacy {
+   color: var(--app-text-subtle);
+}
+
 [data-bs-theme="dark"] .auth-input .form-control::placeholder {
    color: var(--app-text-subtle);
 }
@@ -983,6 +1010,15 @@ pre.bg-dark {
 .fc .fc-list-day-text,
 .fc .fc-list-day-side-text {
    color: var(--app-text);
+}
+
+/* Dias de outros meses: mantém a leitura sem depender de opacidade baixa */
+.fc .fc-day-other .fc-daygrid-day-top {
+   opacity: 1;
+}
+
+.fc .fc-day-other .fc-daygrid-day-number {
+   color: var(--app-text-subtle);
 }
 
 .fc .fc-button-primary {

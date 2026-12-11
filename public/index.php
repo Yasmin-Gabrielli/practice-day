@@ -123,6 +123,7 @@ $router->get('/biblioteca', static fn () => $libraryController->index());
 $router->post('/biblioteca/{id}/adicionar', static fn (string $id) => $libraryController->add($id));
 $router->get('/scanner', static fn () => $scannerController->index());
 $router->get('/busca', static fn () => $searchController->index());
+$router->get('/busca/sugestoes', static fn () => $searchController->suggestions());
     $router->post('/scanner', static fn () => $scannerController->create());
     $router->post('/scanner/{id}/excluir', static fn (string $id) => $scannerController->delete($id));
 $router->get('/scanner/paginas/{id}/imagem', static fn (string $id) => $scannerController->image($id));

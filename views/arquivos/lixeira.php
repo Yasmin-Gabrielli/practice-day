@@ -156,7 +156,7 @@ require dirname(__DIR__) . '/layouts/header.php';
             <?php if ($files === []): ?>
                 <div class="empty-state text-center py-5">
                     <i class="bi bi-trash2 display-1 text-muted opacity-40"></i>
-                    <h3 class="mt-3 mb-2"><?= $currentSearch !== '' ? 'Nenhum resultado' : 'Lixeira vazia' ?></h3>
+                    <h2 class="h3 mt-3 mb-2"><?= $currentSearch !== '' ? 'Nenhum resultado' : 'Lixeira vazia' ?></h2>
                     <p class="text-muted">
                         <?php if ($currentSearch !== ''): ?>
                             Tente uma busca diferente.

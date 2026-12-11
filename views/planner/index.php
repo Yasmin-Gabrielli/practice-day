@@ -81,7 +81,7 @@
                     <div class="col-12 col-lg-4">
                         <div class="card border-0 shadow-sm h-100 planner-column">
                             <div class="card-header bg-transparent border-0 pt-4 pb-2 px-4">
-                                <h5 class="mb-0 fw-bold"><?php echo $statusTitle ?></h5>
+                                <h2 class="h5 mb-0 fw-bold"><?php echo $statusTitle ?></h2>
                             </div>
                             <div class="card-body px-3 pb-4">
                                 <!-- ZONA DE SOLTURA (DROPZONE) -->
@@ -120,7 +120,7 @@
                                                             </ul>
                                                         </div>
                                                     </div>
-                                                    <h6 class="fw-bold mb-1"><?php echo htmlspecialchars($task['titulo'], ENT_QUOTES, 'UTF-8') ?></h6>
+                                                    <h3 class="h6 fw-bold mb-1"><?php echo htmlspecialchars($task['titulo'], ENT_QUOTES, 'UTF-8') ?></h3>
                                                     <?php if (! empty($task['disciplina_nome'])): ?>
                                                         <div class="text-muted small mb-2">
                                                             <span class="d-inline-block rounded-circle me-1" style="width:8px;height:8px;background-color:<?php echo htmlspecialchars($task['disciplina_cor'] ?? '#6c757d', ENT_QUOTES, 'UTF-8') ?>"></span>

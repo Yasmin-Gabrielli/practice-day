@@ -257,8 +257,15 @@ require dirname(__DIR__) . '/layouts/header.php';
                         <li><?= htmlspecialchars(Lang::get('settings.pwa_benefit_2'), ENT_QUOTES, 'UTF-8') ?></li>
                         <li><?= htmlspecialchars(Lang::get('settings.pwa_benefit_3'), ENT_QUOTES, 'UTF-8') ?></li>
                     </ul>
-                    <div data-pwa-install-slot></div>
-                    <p class="form-text mt-2 mb-0" data-pwa-status aria-live="polite"></p>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div data-pwa-install-slot>
+                            <button type="button" class="btn btn-primary btn-lg" id="pwa-install-button" data-pwa-install-action>
+                                <i class="bi bi-download" aria-hidden="true"></i>
+                                <?= htmlspecialchars(Lang::get('settings.pwa_install_button'), ENT_QUOTES, 'UTF-8') ?>
+                            </button>
+                        </div>
+                        <span class="small text-muted" data-pwa-status aria-live="polite"></span>
+                    </div>
                     <p class="form-text mb-0 mt-2"><?= htmlspecialchars(Lang::get('settings.pwa_note'), ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
             </section>

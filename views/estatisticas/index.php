@@ -17,7 +17,7 @@ $hasData = $stats['tempo_estudado'] > 0 || $stats['tarefas_concluidas'] > 0;
                 </div>
                 
                 <form class="d-flex gap-2" method="GET" action="<?= Url::to('/estatisticas') ?>">
-                    <select name="disciplina" class="form-select" onchange="this.form.submit()">
+                    <select name="disciplina" class="form-select" aria-label="Filtrar por disciplina" onchange="this.form.submit()">
                         <option value="">Todas as disciplinas</option>
                         <?php foreach ($disciplines as $discipline): ?>
                             <option value="<?= htmlspecialchars((string) $discipline['id'], ENT_QUOTES, 'UTF-8') ?>" <?= $currentDiscipline === $discipline['id'] ? 'selected' : '' ?>>
@@ -26,7 +26,7 @@ $hasData = $stats['tempo_estudado'] > 0 || $stats['tarefas_concluidas'] > 0;
                         <?php endforeach; ?>
                     </select>
                     
-                    <select name="filter" class="form-select" onchange="this.form.submit()">
+                    <select name="filter" class="form-select" aria-label="Filtrar por período" onchange="this.form.submit()">
                         <option value="dia" <?= $currentFilter === 'dia' ? 'selected' : '' ?>>Hoje</option>
                         <option value="semana" <?= $currentFilter === 'semana' ? 'selected' : '' ?>>Esta Semana</option>
                         <option value="mes" <?= $currentFilter === 'mes' ? 'selected' : '' ?>>Este Mês</option>
@@ -38,7 +38,7 @@ $hasData = $stats['tempo_estudado'] > 0 || $stats['tarefas_concluidas'] > 0;
 
             <?php if (!$hasData): ?>
                 <div class="alert alert-info mt-4" role="alert">
-                    <h4 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i>Sem dados suficientes</h4>
+                    <h2 class="h4 alert-heading"><i class="bi bi-info-circle-fill me-2"></i>Sem dados suficientes</h2>
                     <p>Ainda não há registros suficientes para o período e/ou disciplina selecionados. Complete tarefas e registre sessões de estudo para ver suas estatísticas aqui.</p>
                 </div>
             <?php else: ?>

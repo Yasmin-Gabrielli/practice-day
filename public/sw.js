@@ -12,7 +12,7 @@
  * As páginas autenticadas ficam em um cache separado, apagado no logout.
  */
 
-const VERSION = '2026.12.04.2';
+const VERSION = '2026.12.11.3';
 const CACHE_PREFIX = 'practice-day-';
 const STATIC_CACHE = `${CACHE_PREFIX}static-${VERSION}`;
 const PAGES_CACHE = `${CACHE_PREFIX}pages-${VERSION}`;
@@ -38,6 +38,7 @@ const CORE_ASSETS = [
   '../assets/css/file-viewer.css',
   '../assets/css/pwa.css',
   '../assets/js/app.js',
+  '../assets/js/global-search.js',
   '../assets/js/pwa.js',
   '../assets/js/book-covers.js',
   '../assets/js/pomodoro-timer.js',
@@ -144,6 +145,11 @@ self.addEventListener('message', (event) => {
     return;
   }
 
+  if (data.type === 'WARM_ROUTES' && Array.isArray(data.urls)) {
+    event.waitUntil(warmRoutes(data.urls));
+    return;
+  }
+
   if (data.type === 'GET_VERSION' && event.ports && event.ports[0]) {
     event.ports[0].postMessage({ version: VERSION });
   }
@@ -186,6 +192,40 @@ self.addEventListener('notificationclick', (event) => {
     }
   })());
 });
+
+/**
+ * Guarda no cache as paginas principais ja autenticadas (dashboard, Pomodoro,
+ * planner etc.) para que continuem acessiveis mesmo sem conexao, mesmo que o
+ * usuario ainda nao as tenha aberto depois de instalar o aplicativo.
+ */
+async function warmRoutes(urls) {
+  const cache = await caches.open(PAGES_CACHE);
+
+  await Promise.allSettled(urls.map(async (path) => {
+    let absolute;
+    try {
+      absolute = new URL(String(path), self.location).href;
+    } catch (_) {
+      return;
+    }
+
+    try {
+      if (await cache.match(absolute)) return;
+
+      const request = new Request(absolute, {
+        credentials: 'same-origin',
+        redirect: 'follow'
+      });
+      const response = await fetchWithTimeout(request, 12000);
+
+      if (shouldCachePage(request, response)) {
+        await cache.put(request, response.clone());
+      }
+    } catch (_) {}
+  }));
+
+  await trimCache(PAGES_CACHE, MAX_PAGES);
+}
 
 async function precache() {
   const cache = await caches.open(STATIC_CACHE);
